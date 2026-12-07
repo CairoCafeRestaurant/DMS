@@ -1,627 +1,498 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CairoCafe DMS</title>
-  <style>
-    :root {
-      --bg-sand: #F5EFE2;
-      --card-ivory: #FFFDF9;
-      --pharaoh-teal: #1A383A;
-      --gold-accent: #B88B2D;
-      --gold-soft: #E8D5A7;
-      --ink-dark: #1E2424;
-      --ink-muted: #5C6666;
-      --border-soft: #E2D8C3;
-      --ok: #1E6F50;
-      --warn: #9A5B13;
-      --danger: #9E2A2B;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08434a">
+<meta name="robots" content="noindex">
+<title>Cairo Cafe Docs</title>
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15262b;--mute:#5d6f73;--paper:#eef2f1;--card:#fff;--line:#d3dcda;--nile:#0d5c63;--nile2:#08434a;--tint:#e1efee;
+--amber:#a85d00;--amberbg:#fdf0d9;--red:#b3261e;--redbg:#fbe4e2;--green:#2a7a4b;--greenbg:#dff1e6;--blue:#2b5aa0;--bluebg:#e3ecf8;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+.dot{position:absolute;top:-6px;inset-inline-end:-6px;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center}
+h2{font-size:20px;margin:4px 0 12px}
 
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, var(--bg-sand) 0%, #ECE2CE 100%);
-      color: var(--ink-dark);
-      min-height: 100vh;
-    }
-
-    header {
-      background: var(--pharaoh-teal);
-      color: #FAF6EE;
-      border-bottom: 3px solid var(--gold-accent);
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cartouche {
-      width: 38px;
-      height: 38px;
-      border: 2px solid var(--gold-accent);
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      color: var(--gold-soft);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .lang-bar {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .lang-btn, button {
-      border: 1px solid var(--gold-accent);
-      background: transparent;
-      color: #FAF6EE;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: 0.2s ease;
-    }
-
-    .lang-btn.active, .lang-btn:hover {
-      background: var(--gold-accent);
-      color: #162223;
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 22px auto;
-      padding: 0 16px;
-    }
-
-    .card {
-      background: var(--card-ivory);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 6px 20px rgba(26, 56, 58, 0.06);
-      margin-bottom: 18px;
-    }
-
-    .login-box {
-      max-width: 410px;
-      margin: 36px auto;
-    }
-
-    h1, h2, h3 {
-      margin-top: 0;
-      color: var(--pharaoh-teal);
-    }
-
-    .field {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--ink-dark);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #CFC3AC;
-      border-radius: 8px;
-      font-size: 14px;
-      background: #FFFFFF;
-      color: var(--ink-dark);
-    }
-
-    input.pin-input {
-      letter-spacing: 8px;
-      font-size: 22px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .key-btn {
-      background: #FAF6EE;
-      color: var(--pharaoh-teal);
-      border: 1px solid var(--border-soft);
-      font-size: 17px;
-      font-weight: 700;
-      padding: 11px 0;
-      border-radius: 9px;
-    }
-
-    .key-btn:hover {
-      background: var(--gold-soft);
-    }
-
-    .btn-primary {
-      background: var(--pharaoh-teal);
-      color: #FAF6EE;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: #122829;
-    }
-
-    .btn-gold {
-      background: var(--gold-accent);
-      color: #162223;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 7px;
-      font-weight: 600;
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--pharaoh-teal);
-      border: 1px solid var(--pharaoh-teal);
-      padding: 7px 12px;
-      border-radius: 7px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .stat {
-      background: #FAF6EE;
-      border: 1px solid var(--border-soft);
-      border-top: 3px solid var(--gold-accent);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .stat .num {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--pharaoh-teal);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border-soft);
-      text-align: start;
-    }
-
-    th {
-      background: #F4EDE0;
-      color: var(--pharaoh-teal);
-      font-weight: 700;
-    }
-
-    .badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-block;
-    }
-
-    .b-DRAFT { background: #E9ECEF; color: #343A40; }
-    .b-SUBMITTED, .b-PENDING { background: #FFF3CD; color: var(--warn); }
-    .b-APPROVED { background: #D8F3DC; color: var(--ok); }
-    .b-REJECTED, .b-RETURNED { background: #FAD2E1; color: var(--danger); }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 13px;
-      min-height: 18px;
-    }
-
-    .hidden { display: none; }
-  </style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px}
+.waiting{display:flex;align-items:baseline;gap:14px;background:var(--nile);color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:14px;cursor:pointer;border:0;width:100%;text-align:start}
+.waiting b{font-size:52px;line-height:1;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.stat b{display:block;font-size:24px;font-weight:800}.stat span{color:var(--mute);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--nile);border-radius:var(--r);padding:12px;cursor:pointer;text-align:start;font-weight:600}
+.tile:hover{background:var(--tint)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.row:hover{border-color:var(--nile)}
+.row small{display:flex;gap:10px;flex-wrap:wrap;color:var(--mute)}
+.row .r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.amt{font-weight:600}
+.chip{border-radius:99px;padding:1px 10px;font-size:13px;font-weight:600;background:#e8ecec;color:#44575b;white-space:nowrap}
+.chip.Pending{background:var(--amberbg);color:var(--amber)}.chip.ok{background:var(--greenbg);color:var(--green)}
+.chip.Rejected{background:var(--redbg);color:var(--red)}.chip.Returned{background:var(--bluebg);color:var(--blue)}
+.late{color:var(--red);font-weight:800;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff;width:100%}
+textarea{min-height:76px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--nile);outline-offset:1px}
+.bar input,.bar select{width:auto;flex:1;min-width:120px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 16px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--nile);border-color:var(--nile);color:#fff}.btn.neg{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:3px}.req{color:var(--red)}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start;font-size:14px}
+td input{padding:4px 6px}
+.ov{position:fixed;inset:0;background:#0a1a1dcc;z-index:50;overflow:auto;padding:12px}
+.sheet{background:var(--paper);max-width:760px;margin:0 auto;border-radius:12px;padding:16px}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 16px}.kv small{color:var(--mute);display:block}
+.steps{display:flex;flex-wrap:wrap;gap:6px}
+.step{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px;background:#fff}
+.step.done{background:var(--greenbg);border-color:#9fd2b3}.step.cur{background:var(--amberbg);border-color:#e3b564;font-weight:800}
+.step.stop{background:var(--redbg)}.step.skip{opacity:.45;text-decoration:line-through}
+.hist{border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:0 6px}.hist div{margin-bottom:8px}.hist small{color:var(--mute)}
+.hint{background:var(--amberbg);border:1px solid #e3b564;border-radius:8px;padding:8px 12px;margin-top:8px}
+.err{background:var(--redbg);color:var(--red);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+#toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;z-index:80;pointer-events:none}
+#toast span{background:var(--ink);color:#fff;padding:8px 18px;border-radius:99px;display:none}
+.empty{color:var(--mute);text-align:center;padding:26px}
+@media(max-width:600px){.waiting b{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{-webkit-text-size-adjust:100%}
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+#side{width:252px;flex:none;background:var(--nile2);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto;z-index:4;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.brand{padding:18px 18px 10px;font-weight:800;font-size:19px;line-height:1.35}
+.who{padding:0 18px 14px;border-bottom:1px solid #ffffff22;font-size:13px;color:#bfd6d5}
+.who b{display:block;color:#fff;font-size:15px;font-weight:600}
+#side nav{display:flex;flex-direction:column;gap:2px;padding:10px 8px;flex:1}
+#side nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;background:none;border:0;border-inline-start:3px solid transparent;border-radius:8px;color:#d3e5e4;padding:8px 12px;cursor:pointer;text-align:start}
+#side nav button:hover{background:#ffffff14}
+#side nav button.on{background:#ffffff22;color:#fff;font-weight:800;border-inline-start-color:#8fd6cc}
+#side nav .dot{position:static}
+#side nav hr{border:0;border-top:1px solid #ffffff22;margin:8px 10px;width:calc(100% - 20px)}
+.sfoot{padding:10px 8px;border-top:1px solid #ffffff22}
+.sfoot button{width:100%;min-height:42px;background:none;border:1px solid #ffffff44;color:#fff;border-radius:8px;cursor:pointer}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.top h1{font-size:18px;font-weight:800;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .ic{background:none;border:1px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer;position:relative;font-weight:600}
+#menuBtn{display:none}
+.dot{position:absolute;top:-6px;inset-inline-end:-6px;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+main{width:100%;max-width:1000px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.scrim{display:none}
+#login{position:fixed;inset:0;z-index:70;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:20px}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px;max-width:380px;width:100%;text-align:center}
+.lcard h2{margin:0 0 8px}.lcard p{color:var(--mute);margin:0 0 18px}.lcard #gbtn{display:flex;justify-content:center;min-height:44px}
+body:has(.ov){overflow:hidden}
+.ov{overscroll-behavior:contain}
+#printArea{display:none}
+@media(max-width:899px){
+ #menuBtn{display:inline-block}
+ #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(82vw,300px);height:auto;max-height:none;align-self:auto;z-index:40;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 24px #0006}
+ [dir=rtl] #side{transform:translateX(105%)}
+ body.nav-open #side{transform:none}
+ .scrim{position:fixed;inset:0;background:#0a1a1d99;z-index:35}
+ body.nav-open .scrim{display:block}
+ body.nav-open{overflow:hidden}
+ input,select,textarea{font-size:16px}
+ .btn{min-height:44px}
+ .bar .btn{flex:1 1 auto}
+}
+@media(max-width:600px){
+ main{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+ .ov{padding:0}
+ .sheet{border-radius:0;min-height:100%;padding:14px 12px calc(20px + env(safe-area-inset-bottom));overflow-x:hidden}
+ .row{flex-direction:column;align-items:stretch}
+ .row .r{justify-content:flex-start}
+ .grid{grid-template-columns:1fr}
+}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ #printArea{display:block;font-family:Cairo,Arial,sans-serif;color:#000;margin:0}
+ body{background:#fff}
+}
+#printArea h1{font-size:20px;margin:0}#printArea h2{font-size:15px;margin:18px 0 6px}
+#printArea table{width:100%;border-collapse:collapse}
+#printArea th,#printArea td{border:1px solid #888;padding:5px 8px;text-align:start;vertical-align:top;font-size:14px}
+#printArea th{width:32%;background:#eee}
+#printArea .sg{display:inline-block;width:30%;border:1px solid #888;padding:8px;margin:4px;vertical-align:top;min-height:90px;font-size:13px}
+#printArea .ptop{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="cartouche">CC</div>
-      <div>
-        <div style="font-weight: 700; font-size: 16px;">CairoCafe DMS</div>
-        <div style="font-size: 12px; color: var(--gold-soft);">بخارى • UZS</div>
-      </div>
-    </div>
-    <div class="lang-bar">
-      <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
-      <button class="lang-btn" onclick="setLang('en')">English</button>
-      <button class="lang-btn" onclick="setLang('ru')">Русский</button>
-      <button id="logoutBtn" class="lang-btn hidden" onclick="logout()">خروج</button>
-    </div>
-  </header>
+<div id="app"></div><div id="modal"></div><div id="printArea"></div><div id="toast"><span></span></div>
+<script>
+const DEEP=(new URLSearchParams(location.search).get('doc')||(location.hash.match(/doc=([\w-]+)/)||[])[1]||'').replace(/[^\w-]/g,'');
+const L={
+ar:{home:'الرئيسية',inbox:'مهامي',docs:'المستندات',new:'مستند جديد',users:'المستخدمون',settings:'الإعدادات',audit:'سجل العمليات',
+waiting:'بانتظار إجراءك',nothing:'لا توجد عناصر',pending:'قيد الاعتماد',approved:'معتمد',rejected:'مرفوض',returned:'معاد للتعديل',overdue:'متأخر',
+spendP:'مشتريات ومدفوعات قيد الاعتماد',spendA:'مشتريات ومدفوعات معتمدة',search:'بحث بالرقم أو الاسم',all:'الكل',mine:'مستنداتي',allDocs:'كل ما أراه',status:'الحالة',type:'النوع',
+draft:'مسودة',save:'حفظ كمسودة',submit:'إرسال',cancel:'إلغاء الطلب',approve:'اعتماد',reject:'رفض',return:'إعادة للتعديل',openCase:'فتح قضية تأديبية من هذا المحضر',
+comment:'إضافة تعليق',commentPh:'التعليق (إلزامي عند الرفض أو الإعادة أو الاعتراض)',history:'السجل',attach:'المرفقات',upload:'إرفاق ملف (PDF أو صورة، حتى 4 ميجا)',print:'طباعة',edit:'تعديل',
+close:'إغلاق',items:'الأصناف',iName:'الصنف',iQty:'الكمية',iUnit:'الوحدة',iPrice:'السعر',iTotal:'الإجمالي',add:'إضافة صنف',total:'الإجمالي',
+by:'مقدّم الطلب',target:'الموظف',created:'تاريخ الإنشاء',progress:'مسار الموافقة',waitingFor:'بانتظار',signatures:'التوقيعات',
+Draft:'مسودة',Pending:'قيد الاعتماد',Approved:'معتمد',Rejected:'مرفوض',Returned:'معاد للتعديل',Cancelled:'ملغى',Lifted:'مرفوع',
+choose:'اختر…',saved:'تم الحفظ',done:'تم',unreadN:'إشعارات',addUser:'مستخدم جديد',email:'البريد (حساب Google)',name:'الاسم',roles:'الأدوار',dept:'القسم',active:'نشط',lang:'اللغة',tg:'معرّف Telegram (اختياري)',
+verify:'فحص سلامة السجل',verOk:'السجل سليم — عدد القيود:',verBad:'تلاعب مكتشف عند الصف',
+actPen:'جزاء ساري — الحوافز موقوفة حتى',unx90:'غيابات بدون عذر خلال 90 يوماً:',noPen:'لا جزاء ساري',
+sug_warning:'إنذار',sug_reprimand:'لفت نظر كتابي',sug_deduction:'خصم من الأجر',
+r_OWNER:'المالك',r_MANAGER:'مدير المطعم',r_STOREKEEPER:'أمين المخزن',r_CASHIER:'كاشير',r_SUPERVISOR:'مشرف',r_EMPLOYEE:'موظف',r_AUDITOR:'مدقق',
+COMPANY:'اسم المنشأة',CURRENCY:'العملة',OWNER_LIMIT:'حد اعتماد المالك للمشتريات والصرف (أعلى من)',OWNER_QUORUM:'عدد الملّاك المطلوب للموافقة',SLA_DAYS:'أيام السماح قبل التأخر',EXPL_HOURS:'مهلة الإفادة الكتابية (ساعات)',TERM_DAYS:'مهلة توقيع الجزاء من الاكتشاف (يوم)',TERM_MAX_DAYS:'أقصى مدة من الواقعة (يوم)',TERM_AUDIT_DAYS:'أقصى مدة عند الاكتشاف بجرد (يوم)',PEN_VALID_DAYS:'سريان الجزاء (يوم)',FINE_CAP:'سقف الغرامة %',FINE_CAP_GRAVE:'سقف غرامة المخالفة الجسيمة %',MONTH_CAP:'سقف الاستقطاع الشهري %',EMAIL_ON:'إرسال البريد (TRUE/FALSE)',TG_TOKEN:'رمز بوت Telegram',
+ABS_WARN:'غيابات → إنذار',ABS_PEN:'غيابات → لفت نظر',ABS_DED:'غيابات → خصم',EMAIL_ON:'إرسال البريد (TRUE/FALSE)',TG_TOKEN:'رمز بوت Telegram',
+setNote:'التغييرات تسري على المستندات الجديدة فقط؛ المستندات الجارية تحتفظ بمسارها.',
+menu:'القائمة',logout:'تسجيل الخروج',signin:'سجّل الدخول بحساب Google للمتابعة',switchAcc:'الدخول بحساب آخر',e_NETWORK:'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',e_NO_CONFIG:'الخادم غير مُهيّأ: أضف GOOGLE_CLIENT_ID في خصائص السكربت (راجع README).',e_BAD_TOKEN:'تعذّر التحقق من حساب Google. سجّل الدخول من جديد.',e_TOKEN_EXPIRED:'انتهت الجلسة. سجّل الدخول من جديد.',e_NO_TOKEN:'سجّل الدخول أولاً.',e_NO_EMAIL:'تعذّر التعرف على بريدك. سجّل الدخول من جديد.',
+e_NOT_AUTHORIZED:'حسابك غير مسجّل أو معطّل. اطلب من المالك إضافة بريدك.',e_FORBIDDEN:'غير مسموح لك بهذا الإجراء.',e_NOT_FOUND:'غير موجود.',
+e_REQUIRED:'حقل مطلوب:',e_INVALID:'قيمة غير صحيحة:',e_FILE_TOO_BIG:'الملف أكبر من 4 ميجا.',e_BAD_FILE:'نوع الملف غير مسموح.',e_LAST_OWNER:'لا يمكن إزالة آخر مالك.',e_RUN_SETUP:'لم يتم تشغيل setup().',
+repeatN:'مرّة تكرار المخالفة',allowedSanc:'المقرر في اللائحة',capNote:'السقف',noWage:'لم يُسجَّل متوسط الأجر لهذا الموظف (مطلوب للغرامة).',until:'يسري حتى',sWarn:'إنذار كتابي',sFine:'غرامة',sTerm:'إنهاء العقد',sOrTerm:'أو إنهاء العقد',sDmg:'+ تعويض الضرر',stageData:'بيانات المراحل',links:'مستندات مرتبطة',variance:'الفرق عن طلب الشراء',stageForm:'بيانات هذه الخطوة',wage:'متوسط الأجر الشهري',e_TERM_EXPIRED:'انقضت المدة القانونية لتوقيع الجزاء:',e_NO_WAGE:'سجّل متوسط أجر الموظف أولاً (المالك ← المستخدمون).',e_CAP_EXCEEDED:'النسبة تتجاوز المقرر في اللائحة أو سقف القانون:',e_NOT_ALLOWED:'الجزاء المختار يتجاوز المقرر في اللائحة لهذه المرة:',e_NO_DAMAGE_RULE:'تعويض الضرر غير مقرر لهذه المخالفة:',e_MONTH_CAP:'إجمالي الاستقطاعات الشهرية يتجاوز السقف.',e_TOO_EARLY:'لم تنقضِ مهلة الإفادة بعد.',e_MISMATCH:'المصروف الفعلي + المتبقي لا يساوي المبلغ المصروف.',e_CHECK_FAILED:'لا يمكن القبول قبل التحقق من الشهادة.',e_ATTACH_REQUIRED:'أرفق المستند الرسمي أولاً.',e_ACTIVE_PENALTY:'لدى الموظف جزاء ساري؛ الحوافز موقوفة.',e_LOW_SCORE:'الدرجة أقل من 80: لا يستحق حافزاً.',e_BAD_REF:'مرجع غير صالح.',stepN:'الخطوة التالية'},
+en:{home:'Home',inbox:'My tasks',docs:'Documents',new:'New document',users:'Users',settings:'Settings',audit:'Audit log',
+waiting:'waiting for you',nothing:'Nothing here',pending:'Pending',approved:'Approved',rejected:'Rejected',returned:'Returned',overdue:'Overdue',
+spendP:'Purchases & payments pending',spendA:'Purchases & payments approved',search:'Search by number or name',all:'All',mine:'My documents',allDocs:'Everything I can see',status:'Status',type:'Type',
+draft:'Draft',save:'Save draft',submit:'Submit',cancel:'Cancel request',approve:'Approve',reject:'Reject',return:'Return for changes',openCase:'Open a disciplinary case from this act',
+comment:'Add comment',commentPh:'Comment (required to reject, return or object)',history:'History',attach:'Attachments',upload:'Attach file (PDF or image, up to 4 MB)',print:'Print',edit:'Edit',
+close:'Close',items:'Items',iName:'Item',iQty:'Qty',iUnit:'Unit',iPrice:'Price',iTotal:'Total',add:'Add item',total:'Total',
+by:'Requested by',target:'Employee',created:'Created',progress:'Approval path',waitingFor:'Waiting for',signatures:'Signatures',
+Draft:'Draft',Pending:'Pending',Approved:'Approved',Rejected:'Rejected',Returned:'Returned',Cancelled:'Cancelled',Lifted:'Lifted',
+choose:'Choose…',saved:'Saved',done:'Done',unreadN:'Notifications',addUser:'New user',email:'Email (Google account)',name:'Name',roles:'Roles',dept:'Department',active:'Active',lang:'Language',tg:'Telegram chat ID (optional)',
+verify:'Verify log integrity',verOk:'Log intact — entries:',verBad:'Tampering detected at row',
+actPen:'Penalty in force — incentives suspended until',unx90:'Unexcused absences in 90 days:',noPen:'No penalty in force',
+sug_warning:'Warning',sug_reprimand:'Written reprimand',sug_deduction:'Wage deduction',
+r_OWNER:'Owner',r_MANAGER:'Manager',r_STOREKEEPER:'Storekeeper',r_CASHIER:'Cashier',r_SUPERVISOR:'Supervisor',r_EMPLOYEE:'Employee',r_AUDITOR:'Auditor',
+COMPANY:'Company name',CURRENCY:'Currency',OWNER_LIMIT:'Owner approval for purchases/payments above',OWNER_QUORUM:'Owners required to approve',SLA_DAYS:'Days before overdue',EXPL_HOURS:'Explanation deadline (hours)',TERM_DAYS:'Days to impose penalty after discovery',TERM_MAX_DAYS:'Max days after the incident',TERM_AUDIT_DAYS:'Max days when found by audit',PEN_VALID_DAYS:'Penalty validity (days)',FINE_CAP:'Fine cap %',FINE_CAP_GRAVE:'Gross-violation fine cap %',MONTH_CAP:'Monthly deduction cap %',EMAIL_ON:'Send e-mail (TRUE/FALSE)',TG_TOKEN:'Telegram bot token',
+ABS_WARN:'Absences → warning',ABS_PEN:'Absences → reprimand',ABS_DED:'Absences → deduction',EMAIL_ON:'Send e-mail (TRUE/FALSE)',TG_TOKEN:'Telegram bot token',
+setNote:'Changes apply to new documents only; running documents keep their original path.',
+menu:'Menu',logout:'Sign out',signin:'Sign in with Google to continue',switchAcc:'Use another account',e_NETWORK:'Could not reach the server. Check your connection and try again.',e_NO_CONFIG:'Server not configured: add GOOGLE_CLIENT_ID in Script properties (see README).',e_BAD_TOKEN:'Google account could not be verified. Sign in again.',e_TOKEN_EXPIRED:'Session expired. Sign in again.',e_NO_TOKEN:'Sign in first.',e_NO_EMAIL:'Your e-mail could not be detected. Sign in again.',
+e_NOT_AUTHORIZED:'Your account is not registered or is disabled. Ask the owner to add your e-mail.',e_FORBIDDEN:'You are not allowed to do this.',e_NOT_FOUND:'Not found.',
+e_REQUIRED:'Required field:',e_INVALID:'Invalid value:',e_FILE_TOO_BIG:'File is larger than 4 MB.',e_BAD_FILE:'File type not allowed.',e_LAST_OWNER:'Cannot remove the last owner.',e_RUN_SETUP:'setup() has not been run.',
+repeatN:'Occurrence no.',allowedSanc:'Regulation allows',capNote:'Cap',noWage:'No average wage on file for this employee (needed for a fine).',until:'In force until',sWarn:'Written warning',sFine:'Fine',sTerm:'Termination',sOrTerm:'or termination',sDmg:'+ damages',stageData:'Stage data',links:'Linked documents',variance:'Variance vs purchase request',stageForm:'This step',wage:'Average monthly wage',e_TERM_EXPIRED:'The legal period to impose a penalty has passed:',e_NO_WAGE:'Record the employee average wage first (Owner → Users).',e_CAP_EXCEEDED:'Exceeds the regulation or legal cap:',e_NOT_ALLOWED:'Chosen penalty exceeds what the regulation allows for this occurrence:',e_NO_DAMAGE_RULE:'Damages are not provided for this violation:',e_MONTH_CAP:'Total monthly deductions exceed the cap.',e_TOO_EARLY:'The explanation deadline has not passed yet.',e_MISMATCH:'Actual spent + returned does not equal the amount issued.',e_CHECK_FAILED:'Cannot accept before the certificate is verified.',e_ATTACH_REQUIRED:'Attach the official document first.',e_ACTIVE_PENALTY:'The employee has a penalty in force; incentives are suspended.',e_LOW_SCORE:'Score below 80: no bonus.',e_BAD_REF:'Invalid reference.',stepN:'Next step'}};
+const ROLES=['OWNER','MANAGER','SUPERVISOR','STOREKEEPER','CASHIER','EMPLOYEE','AUDITOR'];
+const SKEYS=['COMPANY','CURRENCY','OWNER_LIMIT','OWNER_QUORUM','SLA_DAYS','EXPL_HOURS','TERM_DAYS','TERM_MAX_DAYS','TERM_AUDIT_DAYS','PEN_VALID_DAYS','FINE_CAP','FINE_CAP_GRAVE','MONTH_CAP','EMAIL_ON','TG_TOKEN'];
+let S={b:null,lang:'ar',view:'home',list:[],f:{scope:'mine',status:'',type:'',q:''},doc:null,busy:false};
+const $=(s,r)=>(r||document).querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>(L[S.lang][k]!==undefined?L[S.lang][k]:(L.en[k]||k));
+const nm=o=>o?(S.lang==='ar'?o.ar:o.en):'';
+const money=n=>Number(n||0).toLocaleString('en-US')+' '+(S.b.settings.CURRENCY||'UZS');
+const day=d=>d?String(d).slice(0,10):'';
+const stamp=d=>d?String(d).replace('T',' ').slice(0,16):'';
+const uname=e=>{const u=S.b.users.find(x=>x.email===e);return u?u.name:(e||'')};
+const typ=c=>S.b.types.find(x=>x.code===c)||{ar:c,en:c,fields:[],labels:{}};
+const has=r=>S.b.me.roles.includes(r);
+const CFG=window.APP_CONFIG||{};
+let TOKEN=null;try{TOKEN=sessionStorage.getItem('idt')}catch(e){}
+const tokExp=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch(e){return 0}};
+const tokOk=()=>!!TOKEN&&tokExp(TOKEN)-Date.now()>60000;
+function gsi(){return new Promise((res,rej)=>{const t0=Date.now();(function w(){if(window.google&&google.accounts&&google.accounts.id)return res();if(Date.now()-t0>12000)return rej(new Error('NETWORK'));setTimeout(w,100)})()});}
+let loginP=null;
+function needLogin(){
+ if(loginP)return loginP;
+ loginP=gsi().then(()=>new Promise(res=>{
+  google.accounts.id.initialize({client_id:CFG.GOOGLE_CLIENT_ID,auto_select:true,cancel_on_tap_outside:false,
+   callback:r=>{TOKEN=r.credential;try{sessionStorage.setItem('idt',TOKEN)}catch(e){}const l=$('#login');if(l)l.remove();res(TOKEN);}});
+  let l=$('#login');if(!l){l=document.createElement('div');l.id='login';document.body.appendChild(l);}
+  l.innerHTML=`<div class="lcard"><h2>Cairo Cafe Docs</h2><p>${esc(L.ar.signin)}<br>${esc(L.en.signin)}</p><div id="gbtn"></div></div>`;
+  google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'signin_with',width:260,locale:S.lang});
+  google.accounts.id.prompt();
+ })).finally(()=>{loginP=null});
+ return loginP;
+}
+async function post(a,p){
+ let r;try{r=await fetch(CFG.API_URL,{method:'POST',redirect:'follow',body:JSON.stringify({token:TOKEN,action:a,p:p||{}})});}catch(e){throw new Error('NETWORK');}
+ if(!r.ok)throw new Error('NETWORK');
+ try{return await r.json();}catch(e){throw new Error('NETWORK');}
+}
+async function call(a,p){
+ if(!CFG.API_URL||/XXXX/.test(CFG.API_URL+CFG.GOOGLE_CLIENT_ID))throw new Error('NO_CONFIG');
+ if(!tokOk())await needLogin();
+ let r=await post(a,p);
+ // the server checks the token before running any action, so a retry after re-login cannot double-execute
+ if(!r.ok&&/^(TOKEN_EXPIRED|BAD_TOKEN|NO_TOKEN)/.test(String(r.err))){TOKEN=null;try{sessionStorage.removeItem('idt')}catch(e){}await needLogin();r=await post(a,p);}
+ if(!r.ok)throw new Error(r.err||'EMPTY');
+ return r.data;
+}
+function logout(){
+ TOKEN=null;try{sessionStorage.removeItem('idt')}catch(e){}
+ try{google.accounts.id.disableAutoSelect()}catch(e){}
+ location.href=location.pathname;
+}
+function errText(m){m=String(m).replace(/^Error:\s*/,'');const [c,x]=m.split(':');
+ let tail='';if(x){const f=Object.values(S.b?S.b.types:[]).flatMap(y=>y.fields).concat(S.doc&&S.doc.formDefs||[]).find(f=>f.k===x);tail=' '+(f?nm(f):x);}
+ return (t('e_'+c)!=='e_'+c?t('e_'+c):m)+tail;}
+function toast(m){const s=$('#toast span');s.textContent=m;s.style.display='inline-block';clearTimeout(toast.h);toast.h=setTimeout(()=>s.style.display='none',2600);}
+function stLabel(code,st){const l=typ(code).labels[st];return l?nm(l):t(st);}
+function chip(code,st){const ok=!['Draft','Pending','Rejected','Returned','Cancelled','Lifted'].includes(st);
+ return `<span class="chip ${ok?'ok':st}">${esc(stLabel(code,st))}</span>`;}
+function setLang(l){S.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('lang',l)}catch(e){}}
 
-  <div class="container">
-    <!-- PIN-Only Login Card -->
-    <div id="loginCard" class="card login-box">
-      <h2 id="tLoginTitle">دخول سريع برمز PIN</h2>
-      <p id="tLoginDesc" style="color: var(--ink-muted); font-size: 13px;">أدخل رمز PIN المكون من 4 إلى 8 أرقام للاختبار (الافتراضي: 1234).</p>
+/* ---------- boot ---------- */
+async function init(){
+ try{setLang(localStorage.getItem('lang')||'ar')}catch(e){}
+ try{S.b=await call('boot');}catch(e){return fatal(e.message);}
+ if(!localStorage.getItem('lang'))setLang(S.b.me.lang||'ar');
+ paint();if(DEEP)openDoc(DEEP);
+}
+function fatal(m){
+ const k=['NO_CONFIG','NETWORK','NOT_AUTHORIZED','BAD_TOKEN','TOKEN_EXPIRED'].find(x=>String(m).indexOf(x)>=0);
+ const msg=k?L.ar['e_'+k]+'\n'+L.en['e_'+k]:m;
+ $('#app').innerHTML=`<main><div class="card"><h2>Cairo Cafe Docs</h2><div class="err" style="white-space:pre-line">${esc(msg)}</div>
+ <div class="bar"><button class="btn pri" onclick="location.reload()">↻</button><button class="btn" onclick="logout()">${L.ar.switchAcc} / ${L.en.switchAcc}</button></div></div></main>`;}
+function views(){const v=['home','inbox','docs','new'];if(has('OWNER'))v.push('users','settings');if(has('OWNER')||has('AUDITOR'))v.push('audit');return v;}
+function paint(){
+ const d=S.b.dash,me=S.b.me,vs=views(),adminAt=vs.indexOf('users');
+ const item=v=>`<button class="${S.view===v?'on':''}" data-go="${v}"><span>${t(v)}</span>${v==='inbox'&&d.inbox?`<span class="dot">${d.inbox}</span>`:''}</button>`;
+ const nav=vs.map((v,i)=>(i===adminAt&&adminAt>0?'<hr>':'')+item(v)).join('');
+ $('#app').innerHTML=`<div class="shell">
+  <aside id="side"><div class="brand">${esc(S.b.settings.COMPANY)}</div>
+   <div class="who"><b>${esc(me.name)}</b>${me.roles.map(r=>esc(t('r_'+r))).join('، ')}</div>
+   <nav>${nav}</nav>
+   <div class="sfoot"><button data-go="logout">${t('logout')}</button></div></aside>
+  <div class="scrim" data-go="menu"></div>
+  <div class="content"><header class="top"><button class="ic" id="menuBtn" data-go="menu" aria-label="${t('menu')}">☰${d.inbox?`<span class="dot">${d.inbox}</span>`:''}</button>
+   <h1>${t(S.view)}</h1>
+   <button class="ic" data-go="bell" aria-label="${t('unreadN')}">🔔${S.b.unread?`<span class="dot">${S.b.unread}</span>`:''}</button>
+   <button class="ic" data-go="lang">${S.lang==='ar'?'EN':'ع'}</button></header>
+  <main id="main"></main></div></div>`;
+ ({home:vHome,inbox:vList,docs:vList,new:vNew,users:vUsers,settings:vSettings,audit:vAudit})[S.view]();
+}
+async function refreshBoot(){S.b=Object.assign(S.b,await call('boot'));}
+async function go(v){S.view=v;document.body.classList.remove('nav-open');window.scrollTo(0,0);if(v==='inbox'){S.f={scope:'inbox',status:'',type:'',q:''};}if(v==='docs'){S.f=Object.assign(S.f,{scope:S.f.scope==='inbox'?'mine':S.f.scope});}
+ try{await refreshBoot();}catch(e){}paint();}
 
-      <div class="field">
-        <label for="apiUrlInput">رابط خدمة Apps Script (Web App URL)</label>
-        <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycbzN4Es9xVhK6C8_9at_wuhZu569_zHwSd6I4_FVUtZXaBQ_N_MY21YQliGMsAJ5ZQnAgw/exec" />
-      </div>
+/* ---------- home ---------- */
+function vHome(){
+ const d=S.b.dash,m=$('#main');
+ const tiles=S.b.types.filter(x=>x.canCreate).map(x=>`<button class="tile" data-new="${x.code}">${esc(nm(x))}</button>`).join('');
+ const bt=Object.keys(d.byType).map(c=>`<tr><td>${esc(nm(typ(c)))}</td><td>${d.byType[c]}</td></tr>`).join('');
+ m.innerHTML=`<button class="waiting" data-go="inbox"><b>${d.inbox}</b><span>${t('waiting')}</span></button>
+ <div class="stats">${[['pending',d.pending],['approved',d.approved],['rejected',d.rejected],['returned',d.returned],['overdue',d.overdue]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${t(x[0])}</span></div>`).join('')}</div>
+ ${(d.finPending||d.finApproved)?`<div class="stats"><div class="stat"><b>${money(d.finPending)}</b><span>${t('spendP')}</span></div><div class="stat"><b>${money(d.finApproved)}</b><span>${t('spendA')}</span></div></div>`:''}
+ <h2>${t('new')}</h2><div class="tiles">${tiles}</div>
+ ${bt?`<div class="card" style="margin-top:14px"><table>${bt}</table></div>`:''}`;
+}
 
-      <div class="field">
-        <label id="tPinLabel" for="pinInput">رمز PIN</label>
-        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') loginWithPin()" />
-      </div>
+/* ---------- list ---------- */
+async function vList(){
+ const m=$('#main'),inbox=S.view==='inbox';
+ m.innerHTML=`<h2>${t(S.view)}</h2>${inbox?'':`<div class="bar"><input id="q" placeholder="${t('search')}" value="${esc(S.f.q)}">
+ <select id="fs"><option value="mine">${t('mine')}</option><option value="all">${t('allDocs')}</option></select>
+ <select id="ft"><option value="">${t('type')}: ${t('all')}</option>${S.b.types.map(x=>`<option value="${x.code}">${esc(nm(x))}</option>`).join('')}</select>
+ <select id="fst"><option value="">${t('status')}: ${t('all')}</option>${['Draft','Pending','Approved','Rejected','Returned','Cancelled'].map(s=>`<option value="${s}">${t(s)}</option>`).join('')}</select></div>`}<div id="lst"></div>`;
+ if(!inbox){$('#fs').value=S.f.scope;$('#ft').value=S.f.type;$('#fst').value=S.f.status;
+  const reload=()=>{S.f={scope:$('#fs').value,type:$('#ft').value,status:$('#fst').value,q:$('#q').value};load();};
+  ['fs','ft','fst'].forEach(i=>$('#'+i).onchange=reload);let h;$('#q').oninput=()=>{clearTimeout(h);h=setTimeout(reload,350)};}
+ load();
+ async function load(){const box=$('#lst');box.innerHTML='…';
+  try{const r=await call('list',S.f);box.innerHTML=r.length?r.map(rowHtml).join(''):`<div class="empty">${t('nothing')}</div>`;}catch(e){box.innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}}
+}
+const rowHtml=d=>`<button class="row" data-open="${d.id}"><div><b>${esc(d.title)}</b><small><span>${esc(d.number||t('draft'))}</span><span>${esc(nm(typ(d.type)))}</span><span>${esc(d.by)}</span><span>${day(d.at)}</span></small></div>
+ <div class="r">${d.amount?`<span class="amt">${money(d.amount)}</span>`:''}${chip(d.type,d.status)}${d.late?`<span class="late">${t('overdue')}</span>`:''}</div></button>`;
 
-      <div class="keypad">
-        <button type="button" class="key-btn" onclick="appendPin('1')">1</button>
-        <button type="button" class="key-btn" onclick="appendPin('2')">2</button>
-        <button type="button" class="key-btn" onclick="appendPin('3')">3</button>
-        <button type="button" class="key-btn" onclick="appendPin('4')">4</button>
-        <button type="button" class="key-btn" onclick="appendPin('5')">5</button>
-        <button type="button" class="key-btn" onclick="appendPin('6')">6</button>
-        <button type="button" class="key-btn" onclick="appendPin('7')">7</button>
-        <button type="button" class="key-btn" onclick="appendPin('8')">8</button>
-        <button type="button" class="key-btn" onclick="appendPin('9')">9</button>
-        <button type="button" class="key-btn" onclick="clearPin()">C</button>
-        <button type="button" class="key-btn" onclick="appendPin('0')">0</button>
-        <button type="button" class="key-btn" onclick="backspacePin()">⌫</button>
-      </div>
+/* ---------- form ---------- */
+function vNew(){$('#main').innerHTML=`<h2>${t('new')}</h2><div class="tiles">${S.b.types.filter(x=>x.canCreate).map(x=>`<button class="tile" data-new="${x.code}">${esc(nm(x))}</button>`).join('')}</div>`;}
+function openForm(code,doc){
+ const ty=typ(code),v=doc?doc.fields:{};S.form={code:code,id:doc?doc.id:null};
+ const inp=f=>{const val=v[f.k]==null?'':v[f.k],id='f_'+f.k;
+  if(f.t==='textarea')return `<textarea id="${id}">${esc(val)}</textarea>`;
+  if(f.t==='number')return `<input id="${id}" type="number" min="0" step="any" value="${esc(val)}">`;
+  if(f.t==='date')return `<input id="${id}" type="date" value="${esc(val)}">`;
+  if(f.t==='select')return `<select id="${id}"><option value="">${t('choose')}</option>${f.opts.map(o=>`<option value="${o.v}" ${o.v===val?'selected':''}>${esc(nm(o))}</option>`).join('')}</select>`;
+  if(f.t==='user')return `<select id="${id}"><option value="">${t('choose')}</option>${S.b.users.filter(u=>!(ty.noSelf&&f.k==='target'&&u.email===S.b.me.email)).map(u=>`<option value="${esc(u.email)}" ${u.email===val?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`;
+  if(f.t==='items')return `<div id="items"></div><button class="btn" data-add="1" type="button">${t('add')}</button> <b id="tot" style="margin-inline-start:12px"></b>`;
+  if(f.t==='ref')return `<select id="${id}"><option value="">${t('choose')}</option>${val?`<option value="${esc(val)}" selected>${esc(val)}</option>`:''}</select>`;
+  return `<input id="${id}" value="${esc(val)}" maxlength="200">`;};
+ $('#modal').innerHTML=`<div class="ov"><div class="sheet"><h3>${esc(nm(ty))}</h3><div id="ferr"></div>
+ <div class="grid">${ty.fields.map(f=>`<div class="${f.t==='textarea'||f.t==='items'?'full':''}"><label>${esc(nm(f))}${f.req?' <span class="req">*</span>':''}</label>${inp(f)}</div>`).join('')}</div>
+ <div id="hint"></div>
+ <div class="bar" style="margin-top:14px"><button class="btn pri" data-save="1">${t('submit')}</button><button class="btn" data-save="0">${t('save')}</button><button class="btn" data-close="1">${t('close')}</button></div></div></div>`;
+ const itf=ty.fields.find(f=>f.t==='items');S.itemF=itf||null;
+ if(itf){const cur=v[itf.k];S.items=(cur&&cur.length?cur:[blankRow(itf)]).map(x=>Object.assign({},x));drawItems();}
+ ty.fields.filter(f=>f.t==='ref').forEach(async f=>{try{const r=await call('refs',{typeCode:code,k:f.k});const sel=$('#f_'+f.k),cur=sel.value;
+  sel.innerHTML=`<option value="">${t('choose')}</option>`+r.map(x=>`<option value="${esc(x.number)}">${esc(x.number)} — ${esc(x.title)} (${Number(x.amount).toLocaleString('en-US')})</option>`).join('');
+  if(cur&&!r.some(x=>x.number===cur))sel.insertAdjacentHTML('beforeend',`<option value="${esc(cur)}">${esc(cur)}</option>`);sel.value=cur;}catch(e){}});
+ const tg=$('#f_target');if(tg&&['ABS','DSC','BON'].includes(code)&&(has('OWNER')||has('MANAGER')||has('SUPERVISOR')))tg.onchange=async()=>{
+  const h=$('#hint');h.innerHTML='';if(!tg.value)return;
+  try{const r=await call('empStats',{email:tg.value});h.innerHTML=`<div class="hint">${t('unx90')} <b>${r.unexcused}</b> — ${r.active.length?t('actPen')+' '+r.active.map(x=>esc(x.until)).join('، '):t('noPen')}</div>`;}catch(e){}};
+ if(tg&&tg.value)tg.onchange();
+}
+function blankRow(f){const o={};f.cols.forEach(c=>o[c.k]=c.t==='number'?0:'');if('qty' in o)o.qty=1;return o;}
+function rowTotal(r){const f=S.itemF;return f&&f.sum?(Number(r[f.sum[0]])||0)*(Number(r[f.sum[1]])||0):0;}
+function drawItems(){
+ const f=S.itemF;
+ const cell=(c,r,i)=>{const val=r[c.k]==null?'':r[c.k],a=`data-i="${i}" data-k="${c.k}"`;
+  if(c.t==='select')return `<select ${a}><option value="">—</option>${c.opts.map(o=>`<option value="${o.v}" ${o.v===val?'selected':''}>${esc(nm(o))}</option>`).join('')}</select>`;
+  if(c.t==='user')return `<select ${a}><option value="">—</option>${S.b.users.map(u=>`<option value="${esc(u.email)}" ${u.email===val?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`;
+  if(c.t==='number')return `<input ${a} type="number" min="0" step="any" value="${esc(val)}" style="min-width:80px">`;
+  return `<input ${a} value="${esc(val)}" style="min-width:120px">`;};
+ $('#items').innerHTML=`<div style="overflow-x:auto"><table><tr>${f.cols.map(c=>`<th>${esc(nm(c))}</th>`).join('')}${f.sum?`<th>${t('iTotal')}</th>`:''}<th></th></tr>${S.items.map((r,i)=>`<tr>${f.cols.map(c=>`<td>${cell(c,r,i)}</td>`).join('')}${f.sum?`<td data-row="${i}">${rowTotal(r).toLocaleString('en-US')}</td>`:''}<td><button class="btn" data-del="${i}" type="button">×</button></td></tr>`).join('')}</table></div>`;tot();}
+function tot(){const e=$('#tot');if(e&&S.itemF&&S.itemF.sum)e.textContent=t('total')+': '+money(S.items.reduce((a,r)=>a+rowTotal(r),0));}
+function collect(){const o={};typ(S.form.code).fields.forEach(f=>{o[f.k]=f.t==='items'?S.items:$('#f_'+f.k).value;});return o;}
+async function saveForm(submit){
+ if(S.busy)return;S.busy=true;$('#ferr').innerHTML='';
+ try{const r=await call('save',{id:S.form.id,typeCode:S.form.code,values:collect(),submit:submit});toast(t('saved'));$('#modal').innerHTML='';await refreshBoot();paint();openDoc(r.id);}
+ catch(e){$('#ferr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;$('.ov').scrollTop=0;}finally{S.busy=false;}
+}
 
-      <button id="tLoginBtn" class="btn-primary" style="width: 100%;" onclick="loginWithPin()">دخول</button>
-      <div id="loginMsg" class="msg"></div>
-    </div>
+/* ---------- document sheet ---------- */
+async function openDoc(id){
+ try{S.doc=await call('get',{id:id});}catch(e){toast(errText(e.message));return;}
+ drawDoc();
+}
+function cellVal(c,v){if(v===''||v==null)return '—';if(c.t==='select'){const o=c.opts.find(x=>x.v===v);return esc(o?nm(o):v);}if(c.t==='user')return esc(uname(v));if(c.t==='number')return Number(v).toLocaleString('en-US');return esc(v);}
+function fieldVal(f,v){
+ if(v===''||v==null||(Array.isArray(v)&&!v.length))return '—';
+ if(f.t==='select'){const o=f.opts.find(x=>x.v===v);return esc(o?nm(o):v);}
+ if(f.t==='user')return esc(uname(v));
+ if(f.t==='number')return Number(v).toLocaleString('en-US');
+ if(f.t==='items')return `<div style="overflow-x:auto"><table><tr>${f.cols.map(c=>`<th>${esc(nm(c))}</th>`).join('')}${f.sum?`<th>${t('iTotal')}</th>`:''}</tr>${v.map(r=>`<tr>${f.cols.map(c=>`<td>${cellVal(c,r[c.k])}</td>`).join('')}${f.sum?`<td>${((Number(r[f.sum[0]])||0)*(Number(r[f.sum[1]])||0)).toLocaleString('en-US')}</td>`:''}</tr>`).join('')}</table></div>`;
+ return esc(v).replace(/\n/g,'<br>');
+}
+function sanc(L){const p=[];if(L.t==='warning')p.push(t('sWarn'));if(L.t==='fine')p.push(t('sFine')+' ≤ '+L.pct+'%');if(L.t==='termination')p.push(t('sTerm'));if(L.alt==='termination')p.push(t('sOrTerm'));if(L.dmg)p.push(t('sDmg'));return p.join(' ');}
+function infoHtml(d){const i=d.info;if(!i)return '';let h='';
+ if(i.L)h+=`<div>${t('repeatN')}: <b>${i.repeat}</b> — ${t('allowedSanc')}: <b>${esc(sanc(i.L))}</b> — ${t('capNote')}: ${i.cap}%${i.hasWage?'':`<br><span class="late">${t('noWage')}</span>`}${i.fineAmount?`<br>${t('total')}: <b>${money(i.fineAmount)}</b>`:''}</div>`;
+ if(i.until)h+=`<div>${t('until')}: <b>${esc(i.until)}</b></div>`;
+ return h?`<div class="hint" style="margin-bottom:14px">${h}</div>`:'';}
+function stageDataHtml(d){const rows=(d.formDefs||[]).filter(f=>d.fields[f.k]!==undefined&&d.fields[f.k]!=='');if(!rows.length)return '';
+ return `<div class="card kv"><small style="grid-column:1/-1">${t('stageData')}</small>${rows.map(f=>`<div><small>${esc(nm(f))}</small>${fieldVal(f,d.fields[f.k])}</div>`).join('')}</div>`;}
+function linksHtml(d){if(!d.links||!d.links.length)return '';
+ return `<div class="card"><small>${t('links')}</small>${d.links.map(l=>{let v='';if(d.type==='GRN'&&l.type==='PR'){const df=d.amount-l.amount;v=` — ${t('variance')}: <b style="color:${df>0?'var(--red)':'inherit'}">${(df>0?'+':'')+df.toLocaleString('en-US')}</b>`;}
+ return `<div><a href="#" data-open="${l.id}">${esc(l.number)}</a> ${esc(l.title)} ${chip(l.type,l.status)} ${l.amount?money(l.amount):''}${v}</div>`;}).join('')}</div>`;}
+function stageFormHtml(form){return `<small>${t('stageForm')}</small><div class="grid" style="margin:6px 0 10px">${form.fields.map(f=>{const id='sf_'+f.k;let c;
+ if(f.t==='select')c=`<select id="${id}"><option value="">${t('choose')}</option>${f.opts.map(o=>`<option value="${o.v}">${esc(nm(o))}</option>`).join('')}</select>`;
+ else if(f.t==='user')c=`<select id="${id}"><option value="">${t('choose')}</option>${S.b.users.filter(u=>u.email!==S.doc.target).map(u=>`<option value="${esc(u.email)}">${esc(u.name)}</option>`).join('')}</select>`;
+ else if(f.t==='number')c=`<input id="${id}" type="number" min="0" step="any">`;
+ else if(f.t==='textarea')c=`<textarea id="${id}"></textarea>`;
+ else c=`<input id="${id}">`;
+ return `<div class="${f.t==='textarea'?'full':''}"><label>${esc(nm(f))}${f.req?' <span class="req">*</span>':''}</label>${c}</div>`;}).join('')}</div>`;}
+function collectStage(){const o={};if(S.doc&&S.doc.form)S.doc.form.fields.forEach(f=>{const e=$('#sf_'+f.k);o[f.k]=e?e.value:'';});return o;}
+function actLabel(a,d){const cur=d.progress.find(p=>p.st==='cur'&&!p.post);
+ if(a==='approve')return cur&&cur.a?nm(cur.a):t('approve');if(a==='reject')return cur&&cur.r?nm(cur.r):t('reject');
+ if(a==='advance')return d.stepLabel?nm(d.stepLabel):t('done');return t(a);}
+function drawDoc(){
+ const d=S.doc,ty=typ(d.type),A=d.actions;
+ const acts=['approve','advance','reject','return','cancel','openCase'].filter(a=>A.includes(a));
+ $('#modal').innerHTML=`<div class="ov"><div class="sheet" id="sheet">
+ <div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h3>${esc(d.title)}</h3><small>${esc(d.number||t('draft'))} — ${esc(nm(ty))}</small></div>${chip(d.type,d.status)}</div>
+ <div id="derr"></div>
+ <div class="card kv" style="margin-top:10px"><div><small>${t('by')}</small>${esc(d.requesterName)}</div>${d.targetName?`<div><small>${t('target')}</small>${esc(d.targetName)}</div>`:''}
+ <div><small>${t('created')}</small>${stamp(d.createdAt)}</div>${d.amount?`<div><small>${t('total')}</small><b>${money(d.amount)}</b></div>`:''}</div>
+ <div class="card kv">${ty.fields.filter(f=>f.t!=='items').map(f=>`<div class="${f.t==='textarea'?'full':''}" style="${f.t==='textarea'?'grid-column:1/-1':''}"><small>${esc(nm(f))}</small>${fieldVal(f,d.fields[f.k])}</div>`).join('')}</div>
+ ${ty.fields.filter(f=>f.t==='items').map(f=>`<div class="card"><small>${esc(nm(f))}</small>${fieldVal(f,d.fields[f.k])}</div>`).join('')}
+ ${infoHtml(d)}${stageDataHtml(d)}${linksHtml(d)}
+ ${d.progress.length?`<div class="card"><small>${t('progress')}</small><div class="steps" style="margin-top:6px">${d.progress.map(p=>`<span class="step ${p.st}">${esc(nm(p.n))}${p.who&&p.who.length?` — ${esc(p.who.join('، '))}`:''}</span>`).join('')}</div></div>`:''}
+ <div class="card"><small>${t('attach')}</small><div id="atts">${d.attachments.map(a=>`<div><a href="#" data-file="${a.id}">📎 ${esc(a.name)}</a> <small>${esc(a.by)}</small></div>`).join('')}</div>
+ ${['Rejected','Cancelled','Lifted'].includes(d.status)?'':`<input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp" style="margin-top:6px"><small>${t('upload')}</small>`}</div>
+ <div class="card"><small>${t('history')}</small><div class="hist" style="margin-top:6px">${d.approvals.map(a=>`<div><b>${esc(a.actor)}</b> — ${esc(a.action)} ${a.prev!==a.next?`(${esc(stLabel(d.type,a.prev))} → ${esc(stLabel(d.type,a.next))})`:''}<br>${a.comment?esc(a.comment)+'<br>':''}<small>${stamp(a.at)}</small></div>`).join('')||'—'}</div></div>
+ <div class="card">${d.form?stageFormHtml(d.form):''}<textarea id="cm" placeholder="${t('commentPh')}"></textarea><div class="bar" style="margin-top:8px">
+ ${A.includes('submit')?`<button class="btn pri" data-do="submit">${t('submit')}</button>`:''}${A.includes('edit')?`<button class="btn" data-do="edit">${t('edit')}</button>`:''}
+ ${acts.map(a=>`<button class="btn ${a==='approve'||a==='advance'?'pri':(a==='reject'||a==='cancel'?'neg':'')}" data-do="${a}">${esc(actLabel(a,d))}</button>`).join('')}
+ <button class="btn" data-do="comment">${t('comment')}</button><button class="btn" data-print="1">${t('print')}</button><button class="btn" data-close="1">${t('close')}</button></div></div>
+ </div></div>`;
+ const f=$('#file');if(f)f.onchange=upload;
+}
+async function doAct(a){
+ const d=S.doc,cm=$('#cm').value;$('#derr').innerHTML='';
+ if(a==='edit'){openForm(d.type,d);return;}
+ if(S.busy)return;S.busy=true;
+ try{
+  if(a==='submit')await call('save',{id:d.id,typeCode:d.type,values:d.fields,submit:true});
+  else if(a==='openCase'){const r=await call('openCase',{id:d.id});await refreshBoot();paint();return openDoc(r.id);}
+  else await call('act',{id:d.id,action:a,comment:cm,data:collectStage()});
+  await refreshBoot();paint();await openDoc(d.id);toast(t('done'));
+ }catch(e){$('#derr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}finally{S.busy=false;}
+}
+function upload(ev){
+ const file=ev.target.files[0];if(!file)return;
+ if(file.size>4000000){toast(t('e_FILE_TOO_BIG'));ev.target.value='';return;}
+ const rd=new FileReader();
+ rd.onload=async()=>{try{await call('attach',{docId:S.doc.id,name:file.name,mime:file.type,b64:String(rd.result).split(',')[1]});await openDoc(S.doc.id);toast(t('done'));}
+  catch(e){$('#derr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}};
+ rd.readAsDataURL(file);
+}
+async function openFile(id){
+ try{const f=await call('getFile',{id:id});const bin=atob(f.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u],{type:f.mime}));const w=window.open(url,'_blank');if(!w){const a=document.createElement('a');a.href=url;a.download=f.name;a.click();}}
+ catch(e){toast(errText(e.message));}
+}
+function printDoc(){
+ const d=S.doc,ty=typ(d.type);
+ const rows=ty.fields.filter(f=>f.t!=='items').map(f=>`<tr><th>${esc(nm(f))}</th><td>${fieldVal(f,d.fields[f.k])}</td></tr>`).join('')+(d.formDefs||[]).filter(f=>d.fields[f.k]!==undefined&&d.fields[f.k]!=='').map(f=>`<tr><th>${esc(nm(f))}</th><td>${fieldVal(f,d.fields[f.k])}</td></tr>`).join('');
+ const items=ty.fields.filter(f=>f.t==='items').map(f=>fieldVal(f,d.fields[f.k])).join('');
+ const sig=d.approvals.filter(a=>['approve','advance','reject','return'].includes(a.action)).map(a=>`<div class="sg"><b>${esc(a.actor)}</b><br>${esc(a.action)}<br><small>${stamp(a.at)}</small><br>${esc(a.comment||'')}</div>`).join('');
+ const prevTitle=document.title;document.title=d.number||d.title;
+ $('#printArea').innerHTML=`<div class="ptop"><div><h1>${esc(S.b.settings.COMPANY)}</h1>${esc(nm(ty))}</div><div>${esc(d.number||t('draft'))}<br>${esc(stLabel(d.type,d.status))}<br>${stamp(d.createdAt)}</div></div>
+ <table><tr><th>${t('by')}</th><td>${esc(d.requesterName)}</td></tr>${d.targetName?`<tr><th>${t('target')}</th><td>${esc(d.targetName)}</td></tr>`:''}${rows}</table>${items}
+ <h2>${t('signatures')}</h2>${sig||'—'}`;
+ setTimeout(()=>{window.print();document.title=prevTitle;},50);
+}
 
-    <!-- Main Workspace -->
-    <div id="appSection" class="hidden">
-      <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <div>
-          <strong id="userInfoId"></strong>
-          <span id="userInfoRoles" style="color: var(--ink-muted); font-size: 13px; margin-inline-start: 8px;"></span>
-        </div>
-        <button class="btn-outline" onclick="refreshAll()">تحديث البيانات</button>
-      </div>
+/* ---------- admin ---------- */
+function vUsers(){
+ const m=$('#main'),us=S.b.allUsers||[];
+ m.innerHTML=`<h2>${t('users')}</h2><div class="bar"><button class="btn pri" data-user="">${t('addUser')}</button></div>
+ ${us.map(u=>`<button class="row" data-user="${esc(u.email)}"><div><b>${esc(u.name)}</b><small><span>${esc(u.email)}</span></small></div><div class="r">${u.roles.split(',').map(r=>`<span class="chip">${t('r_'+r)}</span>`).join('')}${u.active?'':`<span class="chip Rejected">✕</span>`}</div></button>`).join('')}`;
+}
+function openUser(email){
+ const u=(S.b.allUsers||[]).find(x=>x.email===email)||{email:'',name:'',roles:'EMPLOYEE',dept:'',active:true,lang:'ar',tg:''},rs=u.roles.split(',');
+ $('#modal').innerHTML=`<div class="ov"><div class="sheet"><h3>${t('users')}</h3><div id="ferr"></div><div class="grid">
+ <div><label>${t('email')}</label><input id="u_email" value="${esc(u.email)}" ${email?'readonly':''}></div><div><label>${t('name')}</label><input id="u_name" value="${esc(u.name)}"></div>
+ <div class="full"><label>${t('roles')}</label>${ROLES.map(r=>`<label style="display:inline-block;margin-inline-end:14px"><input type="checkbox" class="u_r" value="${r}" ${rs.includes(r)?'checked':''} style="width:auto"> ${t('r_'+r)}</label>`).join('')}</div>
+ <div><label>${t('dept')}</label><select id="u_dept"><option value="">—</option>${S.b.depts.map(d=>`<option value="${d.DeptID}" ${d.DeptID===u.dept?'selected':''}>${esc(nm({ar:d.NameAr,en:d.NameEn}))}</option>`).join('')}</select></div>
+ <div><label>${t('lang')}</label><select id="u_lang"><option value="ar" ${u.lang==='ar'?'selected':''}>العربية</option><option value="en" ${u.lang==='en'?'selected':''}>English</option></select></div>
+ <div><label>${t('tg')}</label><input id="u_tg" value="${esc(u.tg)}"></div><div><label>${t('wage')}</label><input id="u_wage" type="number" min="0" value="${esc(u.wage||'')}"></div><div><label><input type="checkbox" id="u_act" ${u.active?'checked':''} style="width:auto"> ${t('active')}</label></div></div>
+ <div class="bar" style="margin-top:14px"><button class="btn pri" data-usave="1">${t('save').replace(/ كمسودة| draft/,'')}</button><button class="btn" data-close="1">${t('close')}</button></div></div></div>`;
+}
+async function saveUser(){
+ try{await call('saveUser',{email:$('#u_email').value,name:$('#u_name').value,roles:[...document.querySelectorAll('.u_r:checked')].map(x=>x.value).join(','),dept:$('#u_dept').value,lang:$('#u_lang').value,tg:$('#u_tg').value,wage:$('#u_wage').value,active:$('#u_act').checked});
+  $('#modal').innerHTML='';await refreshBoot();paint();toast(t('saved'));}catch(e){$('#ferr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}
+}
+function vSettings(){
+ $('#main').innerHTML=`<h2>${t('settings')}</h2><div class="card"><div id="serr"></div><div class="grid">${SKEYS.map(k=>`<div><label>${t(k)}</label><input id="s_${k}" value="${esc(S.b.settings[k])}"></div>`).join('')}</div>
+ <p><small>${t('setNote')}</small></p><button class="btn pri" data-ssave="1">${t('save').replace(/ كمسودة| draft/,'')}</button></div>`;
+}
+async function saveSettings(){
+ const v={};SKEYS.forEach(k=>v[k]=$('#s_'+k).value);
+ try{await call('saveSettings',{values:v});await refreshBoot();toast(t('saved'));}catch(e){$('#serr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}
+}
+async function vAudit(){
+ $('#main').innerHTML=`<h2>${t('audit')}</h2><div class="bar"><button class="btn" data-verify="1">${t('verify')}</button><span id="ver"></span></div><div id="lst">…</div>`;
+ try{const r=await call('audit');$('#lst').innerHTML=r.map(x=>`<div class="card" style="padding:8px 12px"><b>${esc(x.action)}</b> <small>${esc(x.entity)} — ${esc(x.actor)} — ${stamp(x.at)}</small><br>${esc(x.detail)}</div>`).join('')||`<div class="empty">${t('nothing')}</div>`;}
+ catch(e){$('#lst').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}
+}
+async function bell(){
+ let r=[];try{r=await call('notifs');}catch(e){}
+ $('#modal').innerHTML=`<div class="ov"><div class="sheet"><h3>${t('unreadN')}</h3>${r.map(n=>`<button class="row" data-open="${n.doc}" style="${n.read?'':'border-inline-start:4px solid var(--nile)'}"><div>${esc(n.msg)}<small><span>${stamp(n.at)}</span></small></div></button>`).join('')||`<div class="empty">${t('nothing')}</div>`}
+ <div class="bar"><button class="btn" data-close="1">${t('close')}</button></div></div></div>`;
+ if(S.b.unread){call('readNotifs').then(()=>{S.b.unread=0;});}
+}
 
-      <div class="grid-4">
-        <div class="stat">
-          <div id="tStatTotal" style="font-size: 12px; color: var(--ink-muted);">إجمالي المستندات</div>
-          <div id="statTotal" class="num">0</div>
-        </div>
-        <div class="stat">
-          <div id="tStatPending" style="font-size: 12px; color: var(--ink-muted);">مقدم / بانتظار</div>
-          <div id="statPending" class="num">0</div>
-        </div>
-        <div class="stat">
-          <div id="tStatApproved" style="font-size: 12px; color: var(--ink-muted);">معتمد</div>
-          <div id="statApproved" class="num">0</div>
-        </div>
-        <div class="stat">
-          <div id="tStatAction" style="font-size: 12px; color: var(--ink-muted);">مرتجع / مرفوض</div>
-          <div id="statAction" class="num">0</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3 id="tCreateDocTitle">إنشاء مستند جديد</h3>
-          <div class="field">
-            <label for="docTypeSelect">نوع المستند</label>
-            <select id="docTypeSelect">
-              <option value="DT_LEAVE">طلب إجازة / Leave / Отпуск</option>
-              <option value="DT_PR">طلب شراء / Purchase / Закупка</option>
-              <option value="DT_CASH">طلب صرف نقدي / Cash / Наличные</option>
-              <option value="DT_CUSTODY">طلب عهدة / Petty Cash / Подотчет</option>
-              <option value="DT_STOCKTAKE">محضر جرد / Stocktake / Инвентаризация</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="docTitleInput">العنوان</label>
-            <input id="docTitleInput" type="text" placeholder="مثال: طلب شراء مواد تشغيلية" />
-          </div>
-          <div class="field">
-            <label for="docAmountInput">المبلغ (UZS)</label>
-            <input id="docAmountInput" type="number" min="0" step="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="docDescInput">التفاصيل</label>
-            <textarea id="docDescInput" rows="2"></textarea>
-          </div>
-          <button id="tCreateBtn" class="btn-primary" onclick="createDoc()">حفظ كمسودة</button>
-          <div id="docMsg" class="msg"></div>
-        </div>
-
-        <div class="card">
-          <h3 id="tPinChangeTitle">تغيير رمز PIN الخاص بي</h3>
-          <div class="field">
-            <label for="newPinInput">رمز PIN الجديد (4 - 8 أرقام)</label>
-            <input id="newPinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
-          </div>
-          <button id="tUpdatePinBtn" class="btn-gold" onclick="changeMyPin()">تحديث رمز PIN</button>
-          <div id="pinMsg" class="msg"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 id="tDocsListTitle">المستندات والطلبات</h3>
-        <div style="overflow-x: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>العنوان</th>
-                <th>المبلغ</th>
-                <th>الحالة</th>
-                <th>الإجراءات</th>
-              </tr>
-            </thead>
-            <tbody id="docsTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const I18N = {
-      ar: {
-        dir: 'rtl',
-        loginTitle: 'دخول سريع برمز PIN',
-        loginDesc: 'أدخل رمز PIN المكون من 4 إلى 8 أرقام للاختبار (الافتراضي: 1234).',
-        loginBtn: 'دخول',
-        statTotal: 'إجمالي المستندات',
-        statPending: 'مقدم / بانتظار',
-        statApproved: 'معتمد',
-        statAction: 'مرتجع / مرفوض',
-        createDocTitle: 'إنشاء مستند جديد',
-        createBtn: 'حفظ كمسودة',
-        pinChangeTitle: 'تغيير رمز PIN الخاص بي',
-        updatePinBtn: 'تحديث رمز PIN',
-        docsListTitle: 'المستندات والطلبات'
-      },
-      en: {
-        dir: 'ltr',
-        loginTitle: 'Quick PIN Login',
-        loginDesc: 'Enter your 4-8 digit PIN to test (default: 1234).',
-        loginBtn: 'Sign In',
-        statTotal: 'Total Documents',
-        statPending: 'Submitted / Pending',
-        statApproved: 'Approved',
-        statAction: 'Returned / Rejected',
-        createDocTitle: 'Create Document',
-        createBtn: 'Save Draft',
-        pinChangeTitle: 'Change My PIN',
-        updatePinBtn: 'Update PIN',
-        docsListTitle: 'Documents & Requests'
-      },
-      ru: {
-        dir: 'ltr',
-        loginTitle: 'Быстрый вход по PIN',
-        loginDesc: 'Введите PIN-код (4-8 цифр) для теста (по умолчанию: 1234).',
-        loginBtn: 'Войти',
-        statTotal: 'Всего документов',
-        statPending: 'Отправлено / В ожидании',
-        statApproved: 'Одобрено',
-        statAction: 'Возвращено / Отклонено',
-        createDocTitle: 'Создать документ',
-        createBtn: 'Сохранить черновик',
-        pinChangeTitle: 'Изменить мой PIN',
-        updatePinBtn: 'Обновить PIN',
-        docsListTitle: 'Документы и заявки'
-      }
-    };
-
-    let sessionToken = '';
-    let currentUser = null;
-
-    document.getElementById('apiUrlInput').value = localStorage.getItem('cc_api_url') || '';
-
-    function appendPin(d) {
-      const el = document.getElementById('pinInput');
-      if (el.value.length < 8) el.value += d;
-    }
-
-    function backspacePin() {
-      const el = document.getElementById('pinInput');
-      el.value = el.value.slice(0, -1);
-    }
-
-    function clearPin() {
-      document.getElementById('pinInput').value = '';
-    }
-
-    function setLang(lang) {
-      const t = I18N[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
-
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.trim() === ({ ar: 'العربية', en: 'English', ru: 'Русский' }[lang]));
-      });
-
-      document.getElementById('tLoginTitle').textContent = t.loginTitle;
-      document.getElementById('tLoginDesc').textContent = t.loginDesc;
-      document.getElementById('tLoginBtn').textContent = t.loginBtn;
-      document.getElementById('tStatTotal').textContent = t.statTotal;
-      document.getElementById('tStatPending').textContent = t.statPending;
-      document.getElementById('tStatApproved').textContent = t.statApproved;
-      document.getElementById('tStatAction').textContent = t.statAction;
-      document.getElementById('tCreateDocTitle').textContent = t.createDocTitle;
-      document.getElementById('tCreateBtn').textContent = t.createBtn;
-      document.getElementById('tPinChangeTitle').textContent = t.pinChangeTitle;
-      document.getElementById('tUpdatePinBtn').textContent = t.updatePinBtn;
-      document.getElementById('tDocsListTitle').textContent = t.docsListTitle;
-    }
-
-    function getApiUrl() {
-      const url = document.getElementById('apiUrlInput').value.trim();
-      if (url) localStorage.setItem('cc_api_url', url);
-      return url;
-    }
-
-    async function apiCall(payload) {
-      const apiUrl = getApiUrl();
-      if (!apiUrl) throw new Error('Missing Apps Script URL');
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
-    async function loginWithPin() {
-      const msgEl = document.getElementById('loginMsg');
-      msgEl.textContent = '...';
-      try {
-        const pin = document.getElementById('pinInput').value.trim();
-        const data = await apiCall({ action: 'loginPin', pin });
-        if (!data.ok) {
-          msgEl.style.color = 'var(--danger)';
-          msgEl.textContent = data.error || 'Login failed';
-          return;
-        }
-        sessionToken = data.sessionToken;
-        currentUser = data.user;
-        clearPin();
-        document.getElementById('loginCard').classList.add('hidden');
-        document.getElementById('appSection').classList.remove('hidden');
-        document.getElementById('logoutBtn').classList.remove('hidden');
-        document.getElementById('userInfoId').textContent = currentUser.userId;
-        document.getElementById('userInfoRoles').textContent = '(' + (currentUser.roles || []).join(', ') + ')';
-        await refreshAll();
-      } catch (err) {
-        msgEl.style.color = 'var(--danger)';
-        msgEl.textContent = err.message;
-      }
-    }
-
-    function logout() {
-      sessionToken = '';
-      currentUser = null;
-      document.getElementById('appSection').classList.add('hidden');
-      document.getElementById('logoutBtn').classList.add('hidden');
-      document.getElementById('loginCard').classList.remove('hidden');
-    }
-
-    async function refreshAll() {
-      const data = await apiCall({ action: 'getDashboard', sessionToken });
-      if (!data.ok) return;
-      document.getElementById('statTotal').textContent = data.stats.total;
-      document.getElementById('statPending').textContent = data.stats.pending;
-      document.getElementById('statApproved').textContent = data.stats.approved;
-      document.getElementById('statAction').textContent = data.stats.returnedOrRejected;
-
-      const tbody = document.getElementById('docsTableBody');
-      tbody.innerHTML = '';
-      (data.documents || []).forEach(doc => {
-        const tr = document.createElement('tr');
-        const canSubmit = doc.Status === 'DRAFT' || doc.Status === 'RETURNED';
-        const canDecide = doc.Status === 'SUBMITTED' || doc.Status === 'PENDING';
-        tr.innerHTML = `
-          <td><strong>${escapeHtml(doc.DocumentNumber)}</strong></td>
-          <td>${escapeHtml(doc.Title)}</td>
-          <td>${Number(doc.Amount || 0).toLocaleString()} ${escapeHtml(doc.Currency || 'UZS')}</td>
-          <td><span class="badge b-${escapeHtml(doc.Status)}">${escapeHtml(doc.Status)}</span></td>
-          <td>
-            ${canSubmit ? `<button class="btn-outline" onclick="docAction('${doc.DocumentID}','submitDocument')">تقديم</button>` : ''}
-            ${canDecide ? `
-              <button class="btn-gold" onclick="docAction('${doc.DocumentID}','approveDocument')">اعتماد</button>
-              <button class="btn-outline" onclick="docActionWithReason('${doc.DocumentID}','rejectDocument')">رفض</button>
-              <button class="btn-outline" onclick="docActionWithReason('${doc.DocumentID}','returnDocument')">إرجاع</button>
-            ` : ''}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    async function createDoc() {
-      const msgEl = document.getElementById('docMsg');
-      const payload = {
-        action: 'createDocument',
-        sessionToken,
-        docTypeId: document.getElementById('docTypeSelect').value,
-        title: document.getElementById('docTitleInput').value.trim(),
-        amount: Number(document.getElementById('docAmountInput').value || 0),
-        description: document.getElementById('docDescInput').value.trim()
-      };
-      if (!payload.title) {
-        msgEl.style.color = 'var(--danger)';
-        msgEl.textContent = 'العنوان مطلوب';
-        return;
-      }
-      const res = await apiCall(payload);
-      msgEl.style.color = res.ok ? 'var(--ok)' : 'var(--danger)';
-      msgEl.textContent = res.ok ? `تم الإنشاء: ${res.documentNumber}` : res.error;
-      if (res.ok) {
-        document.getElementById('docTitleInput').value = '';
-        document.getElementById('docDescInput').value = '';
-        await refreshAll();
-      }
-    }
-
-    async function docAction(documentId, action) {
-      const res = await apiCall({ action, sessionToken, documentId });
-      if (!res.ok) alert(res.error);
-      await refreshAll();
-    }
-
-    async function docActionWithReason(documentId, action) {
-      const reason = prompt('السبب / التوضيح مطلوب:');
-      if (!reason || !reason.trim()) return;
-      const res = await apiCall({ action, sessionToken, documentId, reason: reason.trim() });
-      if (!res.ok) alert(res.error);
-      await refreshAll();
-    }
-
-    async function changeMyPin() {
-      const msgEl = document.getElementById('pinMsg');
-      const newPin = document.getElementById('newPinInput').value.trim();
-      const res = await apiCall({ action: 'setPin', sessionToken, newPin });
-      msgEl.style.color = res.ok ? 'var(--ok)' : 'var(--danger)';
-      msgEl.textContent = res.ok ? 'تم تحديث رمز PIN بنجاح' : res.error;
-      if (res.ok) document.getElementById('newPinInput').value = '';
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-  </script>
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-go],[data-new],[data-open],[data-do],[data-save],[data-close],[data-add],[data-del],[data-file],[data-print],[data-user],[data-usave],[data-ssave],[data-verify]');
+ if(!g)return;const D=g.dataset;if(g.tagName==='A')e.preventDefault();
+ if(D.file){e.preventDefault();return openFile(D.file);}
+ if('go' in D){if(D.go==='menu'){document.body.classList.toggle('nav-open');return;}if(D.go==='logout')return logout();if(D.go==='lang'){setLang(S.lang==='ar'?'en':'ar');return paint();}if(D.go==='bell')return bell();$('#modal').innerHTML='';return go(D.go);}
+ if('new' in D)return openForm(D.new,null);
+ if('open' in D){$('#modal').innerHTML='';return openDoc(D.open);}
+ if('do' in D)return doAct(D.do);
+ if('save' in D)return saveForm(D.save==='1');
+ if('close' in D){$('#modal').innerHTML='';S.items=null;return;}
+ if('add' in D){S.items.push(blankRow(S.itemF));return drawItems();}
+ if('del' in D){S.items.splice(Number(D.del),1);if(!S.items.length)S.items.push(blankRow(S.itemF));return drawItems();}
+ if('print' in D)return printDoc();
+ if('user' in D)return openUser(D.user);
+ if('usave' in D)return saveUser();
+ if('ssave' in D)return saveSettings();
+ if('verify' in D){try{const r=await call('verifyAudit');$('#ver').textContent=r.ok?t('verOk')+' '+r.n:t('verBad')+' '+r.brokenAt;$('#ver').style.color=r.ok?'var(--green)':'var(--red)';}catch(x){toast(errText(x.message));}}
+});
+document.addEventListener('input',e=>{const i=e.target.dataset;if(i&&i.i!==undefined&&S.items){S.items[i.i][i.k]=e.target.value;const r=S.items[i.i],c=document.querySelector(`[data-row="${i.i}"]`);if(c)c.textContent=rowTotal(r).toLocaleString('en-US');tot();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('nav-open');});
+init();
+</script>
 </body>
 </html>
