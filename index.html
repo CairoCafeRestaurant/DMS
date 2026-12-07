@@ -3,1328 +3,624 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نظام إدارة النماذج التشغيلية والإدارية والاعتمادات</title>
+  <title>CairoCafe DMS</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --primary: #1e293b;
-      --primary-hover: #334155;
-      --accent: #0f766e;
-      --danger: #b91c1c;
-      --border: #e2e8f0;
-      --radius: 10px;
+      --bg-sand: #F5EFE2;
+      --card-ivory: #FFFDF9;
+      --pharaoh-teal: #1A383A;
+      --gold-accent: #B88B2D;
+      --gold-soft: #E8D5A7;
+      --ink-dark: #1E2424;
+      --ink-muted: #5C6666;
+      --border-soft: #E2D8C3;
+      --ok: #1E6F50;
+      --warn: #9A5B13;
+      --danger: #9E2A2B;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
+      background: linear-gradient(180deg, var(--bg-sand) 0%, #ECE2CE 100%);
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--pharaoh-teal);
+      color: #FAF6EE;
+      border-bottom: 3px solid var(--gold-accent);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cartouche {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--gold-accent);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .lang-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lang-btn, button {
+      border: 1px solid var(--gold-accent);
+      background: transparent;
+      color: #FAF6EE;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s ease;
+    }
+
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--gold-accent);
+      color: #162223;
+      font-weight: 700;
     }
 
     .container {
-      max-width: 1160px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
+      max-width: 1040px;
+      margin: 22px auto;
+      padding: 0 16px;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      background: var(--card-ivory);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       padding: 20px;
+      box-shadow: 0 6px 20px rgba(26, 56, 58, 0.06);
       margin-bottom: 18px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .login-box {
+      max-width: 410px;
+      margin: 36px auto;
     }
 
     h1, h2, h3 {
       margin-top: 0;
+      color: var(--pharaoh-teal);
     }
 
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: var(--ink);
-    }
-
-    .badge-ok { background: #dcfce7; color: #166534; }
-    .badge-warn { background: #fef3c7; color: #92400e; }
-    .badge-err { background: #fee2e2; color: #991b1b; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
+    .field {
       margin-bottom: 14px;
-    }
-
-    .stat-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: #f8fafc;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .stat-warn { border-right: 4px solid #d97706; }
-    .stat-ok { border-right: 4px solid #16a34a; }
-    .stat-err { border-right: 4px solid #dc2626; }
-    .stat-total { border-right: 4px solid #1e293b; }
-
-    .filter-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 14px;
-      align-items: end;
     }
 
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+      color: var(--ink-dark);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border: 1px solid #CFC3AC;
       border-radius: 8px;
-      font-family: inherit;
       font-size: 14px;
-      background: #fff;
-      color: var(--ink);
+      background: #FFFFFF;
+      color: var(--ink-dark);
     }
 
-    input:disabled, select:disabled {
-      background: #f1f5f9;
-      color: #475569;
+    input.pin-input {
+      letter-spacing: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
     }
 
-    textarea {
-      min-height: 78px;
-      resize: vertical;
-    }
-
-    button {
-      padding: 9px 15px;
-      border: none;
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      transition: background 0.15s ease;
-    }
-
-    button:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-accent { background: var(--accent); }
-    .btn-danger { background: var(--danger); }
-    .btn-secondary { background: #64748b; }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
-    }
-
-    .alert {
-      padding: 12px 14px;
-      border-radius: 8px;
       margin-bottom: 14px;
-      font-size: 14px;
-      display: none;
     }
 
-    .alert.show { display: block; }
-    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .key-btn {
+      background: #FAF6EE;
+      color: var(--pharaoh-teal);
+      border: 1px solid var(--border-soft);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 11px 0;
+      border-radius: 9px;
+    }
 
-    .doc-item {
-      border: 1px solid var(--border);
+    .key-btn:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-primary {
+      background: var(--pharaoh-teal);
+      color: #FAF6EE;
+      border: none;
+      padding: 11px 16px;
       border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #122829;
+    }
+
+    .btn-gold {
+      background: var(--gold-accent);
+      color: #162223;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pharaoh-teal);
+      border: 1px solid var(--pharaoh-teal);
+      padding: 7px 12px;
+      border-radius: 7px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: #FAF6EE;
+      border: 1px solid var(--border-soft);
+      border-top: 3px solid var(--gold-accent);
+      border-radius: 10px;
       padding: 14px;
-      margin-bottom: 12px;
-      background: #fff;
     }
 
-    .doc-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+    .stat .num {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--pharaoh-teal);
     }
 
-    .muted {
-      color: var(--muted);
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 13px;
     }
 
-    .field-hint {
-      color: #0f766e;
-      font-size: 12px;
-      margin-top: 4px;
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: start;
     }
 
-    .signs-box {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 10px;
+    th {
+      background: #F4EDE0;
+      color: var(--pharaoh-teal);
+      font-weight: 700;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    .b-DRAFT { background: #E9ECEF; color: #343A40; }
+    .b-SUBMITTED, .b-PENDING { background: #FFF3CD; color: var(--warn); }
+    .b-APPROVED { background: #D8F3DC; color: var(--ok); }
+    .b-REJECTED, .b-RETURNED { background: #FAD2E1; color: var(--danger); }
+
+    .msg {
       margin-top: 10px;
-      font-size: 12px;
-      white-space: pre-line;
+      font-size: 13px;
+      min-height: 18px;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    .login-box {
-      max-width: 420px;
-      margin: 60px auto;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand">
+      <div class="cartouche">CC</div>
+      <div>
+        <div style="font-weight: 700; font-size: 16px;">CairoCafe DMS</div>
+        <div style="font-size: 12px; color: var(--gold-soft);">بخارى • UZS</div>
+      </div>
+    </div>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('ar')">العربية</button>
+      <button class="lang-btn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" onclick="setLang('ru')">Русский</button>
+      <button id="logoutBtn" class="lang-btn hidden" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
   <div class="container">
-    <div id="globalAlert" class="alert"></div>
+    <!-- PIN-Only Login Card -->
+    <div id="loginCard" class="card login-box">
+      <h2 id="tLoginTitle">دخول سريع برمز PIN</h2>
+      <p id="tLoginDesc" style="color: var(--ink-muted); font-size: 13px;">أدخل رمز PIN المكون من 4 إلى 8 أرقام للاختبار (الافتراضي: 1234).</p>
 
-    <!-- شاشة تسجيل الدخول -->
-    <section id="loginSection" class="card login-box">
-      <h2>تسجيل الدخول للنظام</h2>
-      <p class="muted">أدخل رمز PIN الخاص بحسابك لفتح جلسة عمل آمنة.</p>
-      <form id="loginForm">
-        <div style="margin-bottom: 12px;">
-          <label for="pinInput">رمز الدخول (PIN)</label>
-          <input type="password" id="pinInput" inputmode="numeric" autocomplete="off" required placeholder="مثال: 100100" />
-        </div>
-        <button type="submit" id="loginBtn" style="width: 100%;">دخول</button>
-      </form>
-    </section>
+      <div class="field">
+        <label for="apiUrlInput">رابط خدمة Apps Script (Web App URL)</label>
+        <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/AKfycbzN4Es9xVhK6C8_9at_wuhZu569_zHwSd6I4_FVUtZXaBQ_N_MY21YQliGMsAJ5ZQnAgw/exec" />
+      </div>
 
-    <!-- التطبيق الرئيسي -->
-    <section id="appSection" class="hidden">
-      <div class="card topbar">
+      <div class="field">
+        <label id="tPinLabel" for="pinInput">رمز PIN</label>
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') loginWithPin()" />
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="appendPin('1')">1</button>
+        <button type="button" class="key-btn" onclick="appendPin('2')">2</button>
+        <button type="button" class="key-btn" onclick="appendPin('3')">3</button>
+        <button type="button" class="key-btn" onclick="appendPin('4')">4</button>
+        <button type="button" class="key-btn" onclick="appendPin('5')">5</button>
+        <button type="button" class="key-btn" onclick="appendPin('6')">6</button>
+        <button type="button" class="key-btn" onclick="appendPin('7')">7</button>
+        <button type="button" class="key-btn" onclick="appendPin('8')">8</button>
+        <button type="button" class="key-btn" onclick="appendPin('9')">9</button>
+        <button type="button" class="key-btn" onclick="clearPin()">C</button>
+        <button type="button" class="key-btn" onclick="appendPin('0')">0</button>
+        <button type="button" class="key-btn" onclick="backspacePin()">⌫</button>
+      </div>
+
+      <button id="tLoginBtn" class="btn-primary" style="width: 100%;" onclick="loginWithPin()">دخول</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div id="appSection" class="hidden">
+      <div class="card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
         <div>
-          <h2 id="userGreeting" style="margin-bottom: 4px;">مرحباً</h2>
-          <div id="userMeta" class="muted"></div>
+          <strong id="userInfoId"></strong>
+          <span id="userInfoRoles" style="color: var(--ink-muted); font-size: 13px; margin-inline-start: 8px;"></span>
         </div>
-        <div class="actions-row" style="margin-top: 0;">
-          <button type="button" class="btn-secondary" id="refreshBtn">تحديث السجلات</button>
-          <button type="button" class="btn-danger" id="logoutBtn">تسجيل الخروج</button>
+        <button class="btn-outline" onclick="refreshAll()">تحديث البيانات</button>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat">
+          <div id="tStatTotal" style="font-size: 12px; color: var(--ink-muted);">إجمالي المستندات</div>
+          <div id="statTotal" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div id="tStatPending" style="font-size: 12px; color: var(--ink-muted);">مقدم / بانتظار</div>
+          <div id="statPending" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div id="tStatApproved" style="font-size: 12px; color: var(--ink-muted);">معتمد</div>
+          <div id="statApproved" class="num">0</div>
+        </div>
+        <div class="stat">
+          <div id="tStatAction" style="font-size: 12px; color: var(--ink-muted);">مرتجع / مرفوض</div>
+          <div id="statAction" class="num">0</div>
         </div>
       </div>
 
-      <!-- نموذج إنشاء مستند (يُبنى حسب النماذج الممنوحة للدور والقسم) -->
-      <div class="card">
-        <div class="topbar" style="margin-bottom: 10px;">
-          <h3 style="margin-bottom: 0;">إصدار مستند جديد</h3>
-          <span id="formCategoryBadge" class="badge">تشغيلي</span>
-        </div>
-        <div id="formGuideHint" class="field-hint" style="margin-bottom: 12px;"></div>
-
-        <form id="createDocForm">
-          <div class="grid">
-            <div>
-              <label for="docType">نوع المستند الممنوح لك</label>
-              <select id="docType" required></select>
-            </div>
-
-            <div>
-              <label for="category">التصنيف</label>
-              <input type="text" id="category" required placeholder="مثال: الكاشير / الغياب / المرضية" />
-            </div>
-
-            <div>
-              <label for="docDate">التاريخ</label>
-              <input type="date" id="docDate" required />
-            </div>
-
-            <div>
-              <label for="shift">الوردية</label>
-              <select id="shift">
-                <option value="الوردية الصباحية">الوردية الصباحية</option>
-                <option value="الوردية المسائية">الوردية المسائية</option>
-                <option value="الوردية الليلية">الوردية الليلية</option>
-                <option value="-">غير محدد</option>
-              </select>
-            </div>
-
-            <div id="targetEmpGroup">
-              <label for="targetEmployeeSelect">الموظف المعني / المستهدف</label>
-              <select id="targetEmployeeSelect" required></select>
-            </div>
-
-            <div id="amountGroup">
-              <label id="amountLabel" for="amountOrPercent">القيمة أو النسبة (%)</label>
-              <input type="number" step="any" id="amountOrPercent" value="0" />
-              <div id="amountHint" class="field-hint hidden"></div>
-            </div>
-
-            <div id="refDocGroup" class="hidden">
-              <label for="refDocId">رقم المستند المرجعي (f_base_doc - مطلوب لنموذج 3)</label>
-              <input type="text" id="refDocId" placeholder="مثال: CC-261206-190000-ABCD1234" />
-            </div>
-
-            <div id="metricValGroup" class="hidden">
-              <label id="metricValLabel" for="metricVal">قيمة تفصيلية</label>
-              <input type="text" id="metricVal" placeholder="" />
-            </div>
-
-            <div id="opRefGroup" class="hidden">
-              <label id="opRefLabel" for="opRef">تفصيل إضافي</label>
-              <input type="text" id="opRef" placeholder="" />
-            </div>
-
-            <div id="witness1Group">
-              <label for="witness1">الشاهد الأول</label>
-              <input type="text" id="witness1" placeholder="اسم الشاهد 1" />
-            </div>
-
-            <div id="witness2Group">
-              <label for="witness2">الشاهد الثاني</label>
-              <input type="text" id="witness2" placeholder="اسم الشاهد 2" />
-            </div>
-          </div>
-
-          <div style="margin-top: 12px;">
-            <label id="summaryLabel" for="summary">ملخص الوقائع / التفاصيل</label>
-            <textarea id="summary" required placeholder="اكتب تفاصيل المستند أو الإجراء بوضوح..."></textarea>
-          </div>
-
-          <div class="actions-row">
-            <button type="submit" class="btn-accent" id="createDocBtn">إصدار المستند</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- سجل المستندات مع البطاقات الإحصائية والبحث والتصفية -->
-      <div class="card">
-        <div class="topbar" style="margin-bottom: 12px;">
-          <h3 style="margin-bottom: 0;">سجل المستندات المسموح بعرضها</h3>
-          <span id="docsCountBadge" class="badge">0 مستند</span>
-        </div>
-
-        <!-- البطاقات الإحصائية المختصرة -->
-        <div class="stats-grid" aria-label="ملخص إحصاءات المستندات">
-          <div class="stat-card stat-total">
-            <div class="stat-label">إجمالي المستندات</div>
-            <div id="statTotal" class="stat-value">0</div>
-          </div>
-          <div class="stat-card stat-warn">
-            <div class="stat-label">قيد الاعتماد</div>
-            <div id="statPending" class="stat-value">0</div>
-          </div>
-          <div class="stat-card stat-ok">
-            <div class="stat-label">المعتمدة نهائياً</div>
-            <div id="statApproved" class="stat-value">0</div>
-          </div>
-          <div class="stat-card stat-err">
-            <div class="stat-label">المرفوضة</div>
-            <div id="statRejected" class="stat-value">0</div>
-          </div>
-        </div>
-
-        <!-- شريط البحث والتصفية -->
-        <div class="filter-bar">
-          <div>
-            <label for="searchInput">بحث نصي سريع</label>
-            <input type="search" id="searchInput" placeholder="رقم المستند، اسم الموظف، أو النص..." />
-          </div>
-
-          <div>
-            <label for="filterDocType">تصفية حسب نوع النموذج المسموح</label>
-            <select id="filterDocType"></select>
-          </div>
-
-          <div>
-            <label for="filterStatus">تصفية حسب حالة الاعتماد</label>
-            <select id="filterStatus">
-              <option value="ALL">جميع الحالات</option>
-              <option value="PENDING">قيد الانتظار / بانتظار اعتماد</option>
-              <option value="APPROVED_FINAL">معتمد نهائياً</option>
-              <option value="REJECTED">مرفوض</option>
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="tCreateDocTitle">إنشاء مستند جديد</h3>
+          <div class="field">
+            <label for="docTypeSelect">نوع المستند</label>
+            <select id="docTypeSelect">
+              <option value="DT_LEAVE">طلب إجازة / Leave / Отпуск</option>
+              <option value="DT_PR">طلب شراء / Purchase / Закупка</option>
+              <option value="DT_CASH">طلب صرف نقدي / Cash / Наличные</option>
+              <option value="DT_CUSTODY">طلب عهدة / Petty Cash / Подотчет</option>
+              <option value="DT_STOCKTAKE">محضر جرد / Stocktake / Инвентаризация</option>
             </select>
           </div>
-
-          <div>
-            <button type="button" class="btn-secondary" id="resetFiltersBtn" style="width: 100%;">إعادة ضبط الفلاتر</button>
+          <div class="field">
+            <label for="docTitleInput">العنوان</label>
+            <input id="docTitleInput" type="text" placeholder="مثال: طلب شراء مواد تشغيلية" />
           </div>
+          <div class="field">
+            <label for="docAmountInput">المبلغ (UZS)</label>
+            <input id="docAmountInput" type="number" min="0" step="100" value="0" />
+          </div>
+          <div class="field">
+            <label for="docDescInput">التفاصيل</label>
+            <textarea id="docDescInput" rows="2"></textarea>
+          </div>
+          <button id="tCreateBtn" class="btn-primary" onclick="createDoc()">حفظ كمسودة</button>
+          <div id="docMsg" class="msg"></div>
         </div>
 
-        <div id="docsList"></div>
+        <div class="card">
+          <h3 id="tPinChangeTitle">تغيير رمز PIN الخاص بي</h3>
+          <div class="field">
+            <label for="newPinInput">رمز PIN الجديد (4 - 8 أرقام)</label>
+            <input id="newPinInput" class="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" />
+          </div>
+          <button id="tUpdatePinBtn" class="btn-gold" onclick="changeMyPin()">تحديث رمز PIN</button>
+          <div id="pinMsg" class="msg"></div>
+        </div>
       </div>
-    </section>
+
+      <div class="card">
+        <h3 id="tDocsListTitle">المستندات والطلبات</h3>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>العنوان</th>
+                <th>المبلغ</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="docsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbyBRXWl4Em0rMcsUhtYgWtoTB7POJFWyECKPg5z2jKsT8qcsuDWQAcE4HNVmtaWGE6zZw/exec";
-    const STORAGE_KEY = "cc_session_token";
-
-    const ALL_FORM_TYPES = [
-      { value: "نموذج (6) - إغلاق الكاشير وتصفية الصندوق", group: "النماذج التشغيلية" },
-      { value: "نموذج (7) - الجرد اليومي والمخزني", group: "النماذج التشغيلية" },
-      { value: "نموذج (8) - طلب مشتريات وتموين", group: "النماذج التشغيلية" },
-      { value: "نموذج (9) - استئذان أو تأخير أو غياب", group: "النماذج التشغيلية" },
-      { value: "نموذج (10) - طلب إجازة أو مرضية أو تبديل وردية", group: "النماذج التشغيلية" },
-      { value: "نموذج (11) - بلاغ عطل أو صيانة", group: "النماذج التشغيلية" },
-      { value: "نموذج (12) - إثبات هدر أو تلف تشغيلي", group: "النماذج التشغيلية" },
-      { value: "نموذج (13) - تسليم واستلام عهدة", group: "النماذج التشغيلية" },
-      { value: "نموذج (14) - إشعار إداري عام", group: "النماذج التشغيلية" },
-      { value: "نموذج (15) - طلب اعتماد مصروف تشغيلي", group: "النماذج التشغيلية" },
-      { value: "نموذج (1) - طلب إفادة ومساءلة", group: "النماذج الإدارية والقانونية" },
-      { value: "نموذج (2) - محضر امتناع عن التوقيع أو الإفادة", group: "النماذج الإدارية والقانونية" },
-      { value: "نموذج (3) - قرار جزاء إداري أو مالي", group: "النماذج الإدارية والقانونية" },
-      { value: "نموذج (4) - قرار إنهاء خدمة", group: "النماذج الإدارية والقانونية" },
-      { value: "نموذج (5) - قرار رفع أو تخفيف جزاء", group: "النماذج الإدارية والقانونية" }
-    ];
-
-    const FORM_CONFIGS = {
-      "نموذج (6) - إغلاق الكاشير وتصفية الصندوق": {
-        badge: "تشغيلي • الكاشير",
-        category: "الكاشير وجرد الصندوق",
-        hint: "أدخل صافي المبلغ أو الفارق المالي في الصندوق مع توضيح أي عجز أو زيادة في الملخص.",
-        amountLabel: "المبلغ / الفارق المالي",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "حالة الصندوق (مطابق / عجز / زيادة)",
-        metricValPlaceholder: "مثال: عجز 25 ريال / مطابق",
-        showOpRef: true,
-        opRefLabel: "رقم جهاز الكاشير / الوردية المالية",
-        opRefPlaceholder: "مثال: POS-01",
-        showWitnesses: false,
-        summaryLabel: "تفاصيل إغلاق وجرد الكاشير والمبيعات"
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        loginTitle: 'دخول سريع برمز PIN',
+        loginDesc: 'أدخل رمز PIN المكون من 4 إلى 8 أرقام للاختبار (الافتراضي: 1234).',
+        loginBtn: 'دخول',
+        statTotal: 'إجمالي المستندات',
+        statPending: 'مقدم / بانتظار',
+        statApproved: 'معتمد',
+        statAction: 'مرتجع / مرفوض',
+        createDocTitle: 'إنشاء مستند جديد',
+        createBtn: 'حفظ كمسودة',
+        pinChangeTitle: 'تغيير رمز PIN الخاص بي',
+        updatePinBtn: 'تحديث رمز PIN',
+        docsListTitle: 'المستندات والطلبات'
       },
-      "نموذج (7) - الجرد اليومي والمخزني": {
-        badge: "تشغيلي • الجرد",
-        category: "الجرد والمخزون",
-        hint: "سجل نتيجة الجرد والكميات أو القيمة المحتسبة للفارق الجردي.",
-        amountLabel: "قيمة الفارق الجردي",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "الأصناف المجردودة / الفارق بالوحدة",
-        metricValPlaceholder: "مثال: بن إسبرسو (-2 كجم)",
-        showOpRef: true,
-        opRefLabel: "المخزن أو القسم المجردود",
-        opRefPlaceholder: "مثال: مخزن البار / المستودع الرئيسي",
-        showWitnesses: true,
-        summaryLabel: "ملاحظات الجرد ومبررات الفروقات"
+      en: {
+        dir: 'ltr',
+        loginTitle: 'Quick PIN Login',
+        loginDesc: 'Enter your 4-8 digit PIN to test (default: 1234).',
+        loginBtn: 'Sign In',
+        statTotal: 'Total Documents',
+        statPending: 'Submitted / Pending',
+        statApproved: 'Approved',
+        statAction: 'Returned / Rejected',
+        createDocTitle: 'Create Document',
+        createBtn: 'Save Draft',
+        pinChangeTitle: 'Change My PIN',
+        updatePinBtn: 'Update PIN',
+        docsListTitle: 'Documents & Requests'
       },
-      "نموذج (8) - طلب مشتريات وتموين": {
-        badge: "تشغيلي • المشتريات",
-        category: "المشتريات والتموين",
-        hint: "حدد التكلفة التقديرية والجهة الموردة أو الأصناف المطلوب شراؤها.",
-        amountLabel: "التكلفة التقديرية للمشتريات",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "المورد المقترح / الأولوية",
-        metricValPlaceholder: "مثال: مورد التغليف - عاجل",
-        showOpRef: true,
-        opRefLabel: "الأصناف والكميات المطلوبة",
-        opRefPlaceholder: "مثال: أكواب ورقية 8oz (10 كراتين)",
-        showWitnesses: false,
-        summaryLabel: "مبررات طلب الشراء والاحتياج"
-      },
-      "نموذج (9) - استئذان أو تأخير أو غياب": {
-        badge: "تشغيلي • الغياب والاستئذان",
-        category: "الغياب والاستئذان",
-        hint: "حدد مدة الاستئذان أو الغياب وسبب الطلب بدقة.",
-        amountLabel: "المدة (بالساعات أو الأيام)",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "النوع / الوقت (غياب / استئذان / تأخير)",
-        metricValPlaceholder: "مثال: غياب يوم / استئذان من 02:00 م",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: false,
-        summaryLabel: "سبب الغياب أو الاستئذان أو التأخير"
-      },
-      "نموذج (10) - طلب إجازة أو مرضية أو تبديل وردية": {
-        badge: "تشغيلي • المرضية والإجازات",
-        category: "مرضية وإجازة",
-        hint: "حدد نوع الطلب (مرضية / إجازة / تبديل وردية) والفترة الزمنية.",
-        amountLabel: "عدد الأيام",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "نوع الطلب والفترة (مرضية / إجازة)",
-        metricValPlaceholder: "مثال: إجازة مرضية - 2026-12-07",
-        showOpRef: true,
-        opRefLabel: "مرفق طبي / البديل المقترح",
-        opRefPlaceholder: "مثال: تقرير طبي مرفق / محمد",
-        showWitnesses: false,
-        summaryLabel: "تفاصيل الإجازة المرضية أو الدورية"
-      },
-      "نموذج (11) - بلاغ عطل أو صيانة": {
-        badge: "تشغيلي • الصيانة",
-        category: "الصيانة والأعطال",
-        hint: "اذكر المعدة أو الموقع المتعطل ومدى تأثيره على العمل.",
-        amountLabel: "تكلفة الصيانة التقديرية",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "الجهاز أو الموقع المتعطل",
-        metricValPlaceholder: "مثال: مكينة الإسبريسو رقم 2",
-        showOpRef: true,
-        opRefLabel: "درجة الاستعجال",
-        opRefPlaceholder: "مثال: حرج / متوسط",
-        showWitnesses: false,
-        summaryLabel: "وصف العطل ووقت حدوثه"
-      },
-      "نموذج (12) - إثبات هدر أو تلف تشغيلي": {
-        badge: "تشغيلي • الهدر والتلف",
-        category: "الهدر والتلف التشغيلي",
-        hint: "وثّق المواد التالفة أو المهدرة وسبب التلف بدقة.",
-        amountLabel: "قيمة الهدر أو التلف",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "الصنف والكمية التالفة",
-        metricValPlaceholder: "مثال: حليب طازج (6 لتر)",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: true,
-        summaryLabel: "سبب الهدر أو التلف التشغيلي"
-      },
-      "نموذج (13) - تسليم واستلام عهدة": {
-        badge: "تشغيلي • العهد",
-        category: "تسليم واستلام العهد",
-        hint: "سجل تفاصيل العهدة المسلمة أو المستلمة وحالتها.",
-        amountLabel: "قيمة العهدة",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "نوع العهدة ورقمها",
-        metricValPlaceholder: "مثال: مفتاح الخزنة / جهاز لوحي",
-        showOpRef: true,
-        opRefLabel: "حالة العهدة عند التسليم/الاستلام",
-        opRefPlaceholder: "مثال: سليمة ويعمل بالكامل",
-        showWitnesses: true,
-        summaryLabel: "تفاصيل محضر التسليم أو الاستلام"
-      },
-      "نموذج (14) - إشعار إداري عام": {
-        badge: "إداري • إشعار",
-        category: "إشعار إداري",
-        hint: "يُستخدم لتعميم أو توثيق إشعار إداري (ظاهر للإدارة والملاك).",
-        amountLabel: "القيمة / النسبة",
-        amountHint: "",
-        showAmount: false,
-        showRefDoc: false,
-        showMetricVal: false,
-        metricValLabel: "",
-        metricValPlaceholder: "",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: false,
-        summaryLabel: "نص الإشعار الإداري"
-      },
-      "نموذج (15) - طلب اعتماد مصروف تشغيلي": {
-        badge: "تشغيلي • مصروفات",
-        category: "المصروفات التشغيلية",
-        hint: "أدخل مبلغ المصروف المطلوب اعتماده مع بيان الغرض.",
-        amountLabel: "مبلغ المصروف",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "بند المصروف / طريقة الدفع",
-        metricValPlaceholder: "مثال: نقل وتوصيل - نقداً",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: false,
-        summaryLabel: "بيان المصروف والغرض منه"
-      },
-      "نموذج (1) - طلب إفادة ومساءلة": {
-        badge: "إداري قانوني • نموذج (1)",
-        category: "مساءلة وإفادة",
-        hint: "يُرسل للموظف المعني لتقديم إفادته خلال المهلة النظامية.",
-        amountLabel: "الرقم المرجعي / الملاحظة الرقمية",
-        amountHint: "",
-        showAmount: false,
-        showRefDoc: false,
-        showMetricVal: false,
-        metricValLabel: "",
-        metricValPlaceholder: "",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: true,
-        summaryLabel: "موضوع المساءلة ووقائع المخالفة"
-      },
-      "نموذج (2) - محضر امتناع عن التوقيع أو الإفادة": {
-        badge: "إداري قانوني • نموذج (2)",
-        category: "محضر امتناع",
-        hint: "يُوثق امتناع الموظف عن التوقيع أو تقديم الإفادة ويفضل حضور شاهدين.",
-        amountLabel: "القيمة / النسبة",
-        amountHint: "",
-        showAmount: false,
-        showRefDoc: false,
-        showMetricVal: false,
-        metricValLabel: "",
-        metricValPlaceholder: "",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: true,
-        summaryLabel: "تفاصيل واقعة الامتناع"
-      },
-      "نموذج (3) - قرار جزاء إداري أو مالي": {
-        badge: "إداري قانوني • نموذج (3)",
-        category: "قرار جزاء",
-        hint: "يشترط وجود مستند مرجعي صحيح لنفس الموظف وألا تتجاوز النسبة الحد المسموح (50%).",
-        amountLabel: "نسبة الجزاء (%)",
-        amountHint: "الحد الأقصى للغرامة في المخالفات الجسيمة هو 50%.",
-        showAmount: true,
-        showRefDoc: true,
-        showMetricVal: true,
-        metricValLabel: "نوع الجزاء المقترح",
-        metricValPlaceholder: "مثال: خصم نسبة / إيقاف حوافز",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: true,
-        summaryLabel: "حيثيات قرار الجزاء والمستند المرجعي"
-      },
-      "نموذج (4) - قرار إنهاء خدمة": {
-        badge: "إداري قانوني • نموذج (4)",
-        category: "إنهاء خدمة",
-        hint: "قرار إنهاء خدمة يخضع للاعتماد وفق التسلسل الإداري والملاك.",
-        amountLabel: "مستحقات / أيام إشعار",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: false,
-        showMetricVal: true,
-        metricValLabel: "تاريخ سريان القرار",
-        metricValPlaceholder: "مثال: نهاية دوام 2026-12-31",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: false,
-        summaryLabel: "أسباب وحيثيات قرار إنهاء الخدمة"
-      },
-      "نموذج (5) - قرار رفع أو تخفيف جزاء": {
-        badge: "إداري قانوني • نموذج (5)",
-        category: "رفع أو تخفيف جزاء",
-        hint: "يُستخدم لرفع أو تخفيف جزاء سابق بعد الاعتماد النهائي للملاك.",
-        amountLabel: "النسبة المتبقية أو المعدلة (%)",
-        amountHint: "",
-        showAmount: true,
-        showRefDoc: true,
-        showMetricVal: true,
-        metricValLabel: "رقم قرار الجزاء السابق",
-        metricValPlaceholder: "مثال: CC-261101-101500-99887766",
-        showOpRef: false,
-        opRefLabel: "",
-        opRefPlaceholder: "",
-        showWitnesses: false,
-        summaryLabel: "مبررات رفع أو تخفيف الجزاء"
+      ru: {
+        dir: 'ltr',
+        loginTitle: 'Быстрый вход по PIN',
+        loginDesc: 'Введите PIN-код (4-8 цифр) для теста (по умолчанию: 1234).',
+        loginBtn: 'Войти',
+        statTotal: 'Всего документов',
+        statPending: 'Отправлено / В ожидании',
+        statApproved: 'Одобрено',
+        statAction: 'Возвращено / Отклонено',
+        createDocTitle: 'Создать документ',
+        createBtn: 'Сохранить черновик',
+        pinChangeTitle: 'Изменить мой PIN',
+        updatePinBtn: 'Обновить PIN',
+        docsListTitle: 'Документы и заявки'
       }
     };
 
-    let state = {
-      token: sessionStorage.getItem(STORAGE_KEY) || "",
-      user: null,
-      staffList: [],
-      docs: []
-    };
+    let sessionToken = '';
+    let currentUser = null;
 
-    const els = {
-      alert: document.getElementById("globalAlert"),
-      loginSection: document.getElementById("loginSection"),
-      appSection: document.getElementById("appSection"),
-      loginForm: document.getElementById("loginForm"),
-      pinInput: document.getElementById("pinInput"),
-      loginBtn: document.getElementById("loginBtn"),
-      userGreeting: document.getElementById("userGreeting"),
-      userMeta: document.getElementById("userMeta"),
-      refreshBtn: document.getElementById("refreshBtn"),
-      logoutBtn: document.getElementById("logoutBtn"),
-      formCategoryBadge: document.getElementById("formCategoryBadge"),
-      formGuideHint: document.getElementById("formGuideHint"),
-      createDocForm: document.getElementById("createDocForm"),
-      docType: document.getElementById("docType"),
-      category: document.getElementById("category"),
-      docDate: document.getElementById("docDate"),
-      shift: document.getElementById("shift"),
-      targetEmpGroup: document.getElementById("targetEmpGroup"),
-      targetEmployeeSelect: document.getElementById("targetEmployeeSelect"),
-      amountGroup: document.getElementById("amountGroup"),
-      amountLabel: document.getElementById("amountLabel"),
-      amountOrPercent: document.getElementById("amountOrPercent"),
-      amountHint: document.getElementById("amountHint"),
-      refDocGroup: document.getElementById("refDocGroup"),
-      refDocId: document.getElementById("refDocId"),
-      metricValGroup: document.getElementById("metricValGroup"),
-      metricValLabel: document.getElementById("metricValLabel"),
-      metricVal: document.getElementById("metricVal"),
-      opRefGroup: document.getElementById("opRefGroup"),
-      opRefLabel: document.getElementById("opRefLabel"),
-      opRef: document.getElementById("opRef"),
-      witness1Group: document.getElementById("witness1Group"),
-      witness1: document.getElementById("witness1"),
-      witness2Group: document.getElementById("witness2Group"),
-      witness2: document.getElementById("witness2"),
-      summaryLabel: document.getElementById("summaryLabel"),
-      summary: document.getElementById("summary"),
-      createDocBtn: document.getElementById("createDocBtn"),
-      docsCountBadge: document.getElementById("docsCountBadge"),
-      statTotal: document.getElementById("statTotal"),
-      statPending: document.getElementById("statPending"),
-      statApproved: document.getElementById("statApproved"),
-      statRejected: document.getElementById("statRejected"),
-      searchInput: document.getElementById("searchInput"),
-      filterDocType: document.getElementById("filterDocType"),
-      filterStatus: document.getElementById("filterStatus"),
-      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
-      docsList: document.getElementById("docsList")
-    };
+    document.getElementById('apiUrlInput').value = localStorage.getItem('cc_api_url') || '';
 
-    els.docDate.value = new Date().toISOString().slice(0, 10);
-
-    function isAdminOrOwner(user) {
-      return Boolean(user && ["Manager", "Owner1", "Owner2"].includes(user.role));
+    function appendPin(d) {
+      const el = document.getElementById('pinInput');
+      if (el.value.length < 8) el.value += d;
     }
 
-    function isCashierUser(user) {
-      if (!user || user.role !== "Staff") return false;
-      const dept = String(user.dept || "").toLowerCase();
-      const name = String(user.name || "").toLowerCase();
-      return dept.includes("كاشير") || dept.includes("cashier") || name.includes("كاشير") || name.includes("cashier");
+    function backspacePin() {
+      const el = document.getElementById('pinInput');
+      el.value = el.value.slice(0, -1);
     }
 
-    function isAdminOrLegalDoc(doc) {
-      const type = String(doc?.docType || "");
-      const cat = String(doc?.category || "");
-      const tags = ["نموذج (1)", "نموذج (2)", "نموذج (3)", "نموذج (4)", "نموذج (5)", "نموذج (14)", "محضر", "جزاء", "إنهاء خدمة", "مساءلة", "إشعار إداري"];
-      return tags.some(t => type.includes(t) || cat.includes(t));
+    function clearPin() {
+      document.getElementById('pinInput').value = '';
     }
 
-    function isCashierAllowedDoc(doc, user) {
-      const isOwn = String(doc?.targetEmployeeId || "") === String(user.id) ||
-        String(doc?.createdById || "") === String(user.id) ||
-        String(doc?.targetEmployee || "") === String(user.name) ||
-        String(doc?.createdBy || "") === String(user.name);
+    function setLang(lang) {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
 
-      const type = String(doc?.docType || "");
-      const cat = String(doc?.category || "");
-      const sum = String(doc?.summary || "");
-      const combined = `${type} ${cat} ${sum}`;
-
-      const isCashierInventory = type.includes("نموذج (6)") || combined.includes("جرد الكاشير") || combined.includes("إغلاق الكاشير");
-      const isAbsenceOrSick = type.includes("نموذج (9)") || type.includes("نموذج (10)") ||
-        combined.includes("غياب") || combined.includes("مرضية") || combined.includes("إجازة مرضية") || combined.includes("استئذان");
-
-      // الكاشير يرى فقط ما يخصه، أو جرد الكاشير والغياب والمرضية، ولا يرى الأوراق الإدارية/القانونية العامة
-      if (isAdminOrLegalDoc(doc) && !isOwn) return false;
-      return isOwn || isCashierInventory || isAbsenceOrSick;
-    }
-
-    function isRegularStaffAllowedDoc(doc, user) {
-      const isOwn = String(doc?.targetEmployeeId || "") === String(user.id) ||
-        String(doc?.createdById || "") === String(user.id) ||
-        String(doc?.targetEmployee || "") === String(user.name) ||
-        String(doc?.createdBy || "") === String(user.name);
-      return isOwn;
-    }
-
-    // تطبيق قواعد العرض حسب المستخدم قبل الفلترة والبحث
-    function getRoleScopedDocuments() {
-      const docs = state.docs || [];
-      const user = state.user;
-      if (!user) return [];
-
-      if (isAdminOrOwner(user)) {
-        return docs;
-      }
-
-      if (isCashierUser(user)) {
-        return docs.filter(d => isCashierAllowedDoc(d, user));
-      }
-
-      return docs.filter(d => isRegularStaffAllowedDoc(d, user));
-    }
-
-    // تحديد النماذج المسموح بالكتابة فيها حسب الدور والقسم
-    function getAllowedFormTypes(user) {
-      if (!user) return [];
-      if (isAdminOrOwner(user)) {
-        return ALL_FORM_TYPES;
-      }
-      if (isCashierUser(user)) {
-        return ALL_FORM_TYPES.filter(item =>
-          item.value.includes("نموذج (6)") ||
-          item.value.includes("نموذج (9)") ||
-          item.value.includes("نموذج (10)") ||
-          item.value.includes("نموذج (11)")
-        );
-      }
-      // باقي الموظفين: نماذج الاستئذان/الغياب والمرضية/الإجازات وبلاغ الأعطال فقط
-      return ALL_FORM_TYPES.filter(item =>
-        item.value.includes("نموذج (9)") ||
-        item.value.includes("نموذج (10)") ||
-        item.value.includes("نموذج (11)")
-      );
-    }
-
-    function buildSelectOptions(selectEl, items, includeAllOption = false) {
-      selectEl.innerHTML = "";
-      if (includeAllOption) {
-        const allOpt = document.createElement("option");
-        allOpt.value = "ALL";
-        allOpt.textContent = "جميع النماذج المسموحة";
-        selectEl.appendChild(allOpt);
-      }
-
-      const grouped = items.reduce((acc, item) => {
-        const g = item.group || "عام";
-        if (!acc[g]) acc[g] = [];
-        acc[g].push(item);
-        return acc;
-      }, {});
-
-      Object.keys(grouped).forEach((groupName) => {
-        const optgroup = document.createElement("optgroup");
-        optgroup.label = groupName;
-        grouped[groupName].forEach((item) => {
-          const opt = document.createElement("option");
-          opt.value = item.value;
-          opt.textContent = item.value;
-          optgroup.appendChild(opt);
-        });
-        selectEl.appendChild(optgroup);
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === ({ ar: 'العربية', en: 'English', ru: 'Русский' }[lang]));
       });
+
+      document.getElementById('tLoginTitle').textContent = t.loginTitle;
+      document.getElementById('tLoginDesc').textContent = t.loginDesc;
+      document.getElementById('tLoginBtn').textContent = t.loginBtn;
+      document.getElementById('tStatTotal').textContent = t.statTotal;
+      document.getElementById('tStatPending').textContent = t.statPending;
+      document.getElementById('tStatApproved').textContent = t.statApproved;
+      document.getElementById('tStatAction').textContent = t.statAction;
+      document.getElementById('tCreateDocTitle').textContent = t.createDocTitle;
+      document.getElementById('tCreateBtn').textContent = t.createBtn;
+      document.getElementById('tPinChangeTitle').textContent = t.pinChangeTitle;
+      document.getElementById('tUpdatePinBtn').textContent = t.updatePinBtn;
+      document.getElementById('tDocsListTitle').textContent = t.docsListTitle;
     }
 
-    function showAlert(message, type = "info") {
-      els.alert.textContent = message;
-      els.alert.className = `alert show alert-${type}`;
+    function getApiUrl() {
+      const url = document.getElementById('apiUrlInput').value.trim();
+      if (url) localStorage.setItem('cc_api_url', url);
+      return url;
     }
 
-    function hideAlert() {
-      els.alert.className = "alert";
-    }
-
-    function setToken(token) {
-      state.token = token || "";
-      if (token) {
-        sessionStorage.setItem(STORAGE_KEY, token);
-      } else {
-        sessionStorage.removeItem(STORAGE_KEY);
-      }
-    }
-
-    function resetToLogin(message = "") {
-      setToken("");
-      state.user = null;
-      state.docs = [];
-      updateStatsCards();
-      els.appSection.classList.add("hidden");
-      els.loginSection.classList.remove("hidden");
-      els.pinInput.value = "";
-      if (message) showAlert(message, "error");
-    }
-
-    async function callApi(payload) {
-      if (!API_URL || API_URL.includes("REPLACE_WITH_YOUR_DEPLOYMENT_ID")) {
-        throw new Error("يرجى ضبط رابط API_URL الخاص بـ Google Apps Script في ملف HTML.");
-      }
-
-      const res = await fetch(API_URL, {
-        method: "POST",
+    async function apiCall(payload) {
+      const apiUrl = getApiUrl();
+      if (!apiUrl) throw new Error('Missing Apps Script URL');
+      const res = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-
-      const data = await res.json();
-
-      if (data.status === "unauthorized") {
-        resetToLogin(data.message || "انتهت الجلسة، يرجى تسجيل الدخول مجدداً.");
-        return null;
-      }
-
-      if (data.status === "error") {
-        throw new Error(data.message || "حدث خطأ أثناء تنفيذ العملية.");
-      }
-
-      return data;
+      return await res.json();
     }
 
-    function applyDynamicFormRules() {
-      const selectedType = els.docType.value;
-      const cfg = FORM_CONFIGS[selectedType] || FORM_CONFIGS["نموذج (14) - إشعار إداري عام"];
-
-      els.formCategoryBadge.textContent = cfg.badge;
-      els.formGuideHint.textContent = cfg.hint;
-      els.category.value = cfg.category;
-      els.summaryLabel.textContent = cfg.summaryLabel;
-
-      els.amountGroup.classList.toggle("hidden", !cfg.showAmount);
-      els.amountLabel.textContent = cfg.amountLabel;
-      if (cfg.amountHint) {
-        els.amountHint.textContent = cfg.amountHint;
-        els.amountHint.classList.remove("hidden");
-      } else {
-        els.amountHint.classList.add("hidden");
-      }
-
-      const isForm3 = selectedType.includes("نموذج (3)");
-      els.refDocGroup.classList.toggle("hidden", !cfg.showRefDoc);
-      els.refDocId.required = isForm3;
-
-      els.metricValGroup.classList.toggle("hidden", !cfg.showMetricVal);
-      if (cfg.showMetricVal) {
-        els.metricValLabel.textContent = cfg.metricValLabel;
-        els.metricVal.placeholder = cfg.metricValPlaceholder;
-      }
-
-      els.opRefGroup.classList.toggle("hidden", !cfg.showOpRef);
-      if (cfg.showOpRef) {
-        els.opRefLabel.textContent = cfg.opRefLabel;
-        els.opRef.placeholder = cfg.opRefPlaceholder;
-      }
-
-      els.witness1Group.classList.toggle("hidden", !cfg.showWitnesses);
-      els.witness2Group.classList.toggle("hidden", !cfg.showWitnesses);
-
-      // الموظف غير الإداري يكتب المستندات الممنوحة له على حسابه فقط
-      if (state.user && !isAdminOrOwner(state.user)) {
-        els.targetEmployeeSelect.value = state.user.id;
-        els.targetEmployeeSelect.disabled = true;
-      } else {
-        els.targetEmployeeSelect.disabled = false;
-      }
-    }
-
-    els.docType.addEventListener("change", applyDynamicFormRules);
-
-    els.loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert();
-      els.loginBtn.disabled = true;
-
+    async function loginWithPin() {
+      const msgEl = document.getElementById('loginMsg');
+      msgEl.textContent = '...';
       try {
-        const pin = els.pinInput.value.trim();
-        const data = await callApi({ action: "login", pin });
-        if (!data) return;
-
-        setToken(data.token);
-        state.user = data.user;
-        state.staffList = data.staffList || [];
-
-        const allowedForms = getAllowedFormTypes(state.user);
-        buildSelectOptions(els.docType, allowedForms, false);
-        buildSelectOptions(els.filterDocType, allowedForms, true);
-
-        renderUserHeader();
-        populateStaffSelect();
-        applyDynamicFormRules();
-
-        els.loginSection.classList.add("hidden");
-        els.appSection.classList.remove("hidden");
-        showAlert(`تم تسجيل الدخول بنجاح كـ ${state.user.name}`, "success");
-
-        await loadDocuments();
+        const pin = document.getElementById('pinInput').value.trim();
+        const data = await apiCall({ action: 'loginPin', pin });
+        if (!data.ok) {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = data.error || 'Login failed';
+          return;
+        }
+        sessionToken = data.sessionToken;
+        currentUser = data.user;
+        clearPin();
+        document.getElementById('loginCard').classList.add('hidden');
+        document.getElementById('appSection').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('userInfoId').textContent = currentUser.userId;
+        document.getElementById('userInfoRoles').textContent = '(' + (currentUser.roles || []).join(', ') + ')';
+        await refreshAll();
       } catch (err) {
-        showAlert(err.message, "error");
-      } finally {
-        els.loginBtn.disabled = false;
-      }
-    });
-
-    function renderUserHeader() {
-      const u = state.user;
-      const scopeLabel = isAdminOrOwner(u)
-        ? "إداري/مالك (عرض واعتماد شامل)"
-        : (isCashierUser(u) ? "كاشير (جرد الكاشير + الغياب + المرضية + مستنداتي)" : "موظف (مستنداتي فقط)");
-
-      els.userGreeting.textContent = `مرحباً، ${u.name}`;
-      els.userMeta.textContent = `المعرف: ${u.id} | الدور: ${u.role} | القسم: ${u.dept} | نطاق العرض: ${scopeLabel} | حالة الجزاءات: ${u.penaltyUntil}`;
-    }
-
-    function populateStaffSelect() {
-      els.targetEmployeeSelect.innerHTML = "";
-      state.staffList.forEach((emp) => {
-        const opt = document.createElement("option");
-        opt.value = emp.id;
-        opt.textContent = `${emp.name} (${emp.id}) - ${emp.dept}`;
-        els.targetEmployeeSelect.appendChild(opt);
-      });
-      if (state.user && !isAdminOrOwner(state.user)) {
-        els.targetEmployeeSelect.value = state.user.id;
-        els.targetEmployeeSelect.disabled = true;
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = err.message;
       }
     }
 
-    els.createDocForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert();
-      els.createDocBtn.disabled = true;
-
-      try {
-        const docTypeVal = els.docType.value;
-        const allowedValues = getAllowedFormTypes(state.user).map(x => x.value);
-        if (!allowedValues.includes(docTypeVal)) {
-          throw new Error("هذا النموذج غير ممنوح لدورك الوظيفي الحالي.");
-        }
-
-        const targetEmployeeId = (!isAdminOrOwner(state.user) && state.user)
-          ? state.user.id
-          : els.targetEmployeeSelect.value;
-        const selectedEmp = state.staffList.find(s => s.id === targetEmployeeId);
-        const amountVal = Number(els.amountOrPercent.value || 0);
-
-        const payloadData = {
-          docType: docTypeVal,
-          category: els.category.value.trim(),
-          date: els.docDate.value,
-          shift: els.shift.value || "-",
-          targetEmployeeId: targetEmployeeId,
-          targetEmployee: selectedEmp ? selectedEmp.name : (state.user?.name || ""),
-          amountOrPercent: amountVal,
-          penaltyPercent: amountVal,
-          summary: els.summary.value.trim(),
-          witnesses: {
-            w1: els.witness1.value.trim(),
-            w2: els.witness2.value.trim()
-          },
-          payload: {
-            f_base_doc: els.refDocId.value.trim(),
-            detail_metric: els.metricVal.value.trim(),
-            operational_ref: els.opRef.value.trim()
-          }
-        };
-
-        const res = await callApi({
-          action: "create_doc",
-          token: state.token,
-          data: payloadData
-        });
-        if (!res) return;
-
-        showAlert(res.message, "success");
-        els.summary.value = "";
-        els.refDocId.value = "";
-        els.metricVal.value = "";
-        els.opRef.value = "";
-        els.witness1.value = "";
-        els.witness2.value = "";
-        els.amountOrPercent.value = "0";
-        await loadDocuments();
-      } catch (err) {
-        showAlert(err.message, "error");
-      } finally {
-        els.createDocBtn.disabled = false;
-      }
-    });
-
-    async function loadDocuments() {
-      try {
-        const res = await callApi({
-          action: "get_docs",
-          token: state.token,
-          limit: 200
-        });
-        if (!res) return;
-
-        state.docs = res.docs || [];
-        updateStatsCards();
-        renderDocuments();
-      } catch (err) {
-        showAlert(err.message, "error");
-      }
+    function logout() {
+      sessionToken = '';
+      currentUser = null;
+      document.getElementById('appSection').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('loginCard').classList.remove('hidden');
     }
 
-    function classifyStatus(statusText) {
-      const s = String(statusText || "");
-      if (s.includes("مرفوض")) return "REJECTED";
-      if (s.includes("معتمد نهائياً")) return "APPROVED_FINAL";
-      return "PENDING";
-    }
+    async function refreshAll() {
+      const data = await apiCall({ action: 'getDashboard', sessionToken });
+      if (!data.ok) return;
+      document.getElementById('statTotal').textContent = data.stats.total;
+      document.getElementById('statPending').textContent = data.stats.pending;
+      document.getElementById('statApproved').textContent = data.stats.approved;
+      document.getElementById('statAction').textContent = data.stats.returnedOrRejected;
 
-    function updateStatsCards() {
-      const docs = getRoleScopedDocuments();
-      let pendingCount = 0;
-      let approvedCount = 0;
-      let rejectedCount = 0;
-
-      docs.forEach((doc) => {
-        const kind = classifyStatus(doc.status);
-        if (kind === "APPROVED_FINAL") approvedCount += 1;
-        else if (kind === "REJECTED") rejectedCount += 1;
-        else pendingCount += 1;
-      });
-
-      els.statTotal.textContent = String(docs.length);
-      els.statPending.textContent = String(pendingCount);
-      els.statApproved.textContent = String(approvedCount);
-      els.statRejected.textContent = String(rejectedCount);
-    }
-
-    function getFilteredDocuments() {
-      const scopedDocs = getRoleScopedDocuments();
-      const q = els.searchInput.value.trim().toLowerCase();
-      const selectedDocType = els.filterDocType.value;
-      const selectedStatus = els.filterStatus.value;
-
-      return scopedDocs.filter((doc) => {
-        if (selectedDocType !== "ALL" && String(doc.docType || "") !== selectedDocType) {
-          return false;
-        }
-
-        if (selectedStatus !== "ALL" && classifyStatus(doc.status) !== selectedStatus) {
-          return false;
-        }
-
-        if (q) {
-          const haystack = [
-            doc.docId,
-            doc.docType,
-            doc.category,
-            doc.createdBy,
-            doc.targetEmployee,
-            doc.targetEmployeeId,
-            doc.summary,
-            doc.status
-          ].map(v => String(v || "").toLowerCase()).join(" ");
-
-          if (!haystack.includes(q)) return false;
-        }
-
-        return true;
+      const tbody = document.getElementById('docsTableBody');
+      tbody.innerHTML = '';
+      (data.documents || []).forEach(doc => {
+        const tr = document.createElement('tr');
+        const canSubmit = doc.Status === 'DRAFT' || doc.Status === 'RETURNED';
+        const canDecide = doc.Status === 'SUBMITTED' || doc.Status === 'PENDING';
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(doc.DocumentNumber)}</strong></td>
+          <td>${escapeHtml(doc.Title)}</td>
+          <td>${Number(doc.Amount || 0).toLocaleString()} ${escapeHtml(doc.Currency || 'UZS')}</td>
+          <td><span class="badge b-${escapeHtml(doc.Status)}">${escapeHtml(doc.Status)}</span></td>
+          <td>
+            ${canSubmit ? `<button class="btn-outline" onclick="docAction('${doc.DocumentID}','submitDocument')">تقديم</button>` : ''}
+            ${canDecide ? `
+              <button class="btn-gold" onclick="docAction('${doc.DocumentID}','approveDocument')">اعتماد</button>
+              <button class="btn-outline" onclick="docActionWithReason('${doc.DocumentID}','rejectDocument')">رفض</button>
+              <button class="btn-outline" onclick="docActionWithReason('${doc.DocumentID}','returnDocument')">إرجاع</button>
+            ` : ''}
+          </td>
+        `;
+        tbody.appendChild(tr);
       });
     }
 
-    function renderDocuments() {
-      const scopedDocs = getRoleScopedDocuments();
-      const filteredDocs = getFilteredDocuments();
-      const totalCount = scopedDocs.length;
-
-      els.docsCountBadge.textContent = filteredDocs.length === totalCount
-        ? `${totalCount} مستند`
-        : `عرض ${filteredDocs.length} من ${totalCount}`;
-
-      els.docsList.innerHTML = "";
-
-      if (!filteredDocs.length) {
-        els.docsList.innerHTML = `<p class="muted">لا توجد مستندات مطابقة لصلاحياتك أو لمعايير البحث الحالية.</p>`;
+    async function createDoc() {
+      const msgEl = document.getElementById('docMsg');
+      const payload = {
+        action: 'createDocument',
+        sessionToken,
+        docTypeId: document.getElementById('docTypeSelect').value,
+        title: document.getElementById('docTitleInput').value.trim(),
+        amount: Number(document.getElementById('docAmountInput').value || 0),
+        description: document.getElementById('docDescInput').value.trim()
+      };
+      if (!payload.title) {
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = 'العنوان مطلوب';
         return;
       }
-
-      filteredDocs.forEach((doc, idx) => {
-        const card = document.createElement("div");
-        card.className = "doc-item";
-
-        const statusKind = classifyStatus(doc.status);
-        const isClosed = statusKind === "APPROVED_FINAL" || statusKind === "REJECTED";
-        const isTargetEmp = state.user && (doc.targetEmployeeId === state.user.id || doc.targetEmployee === state.user.name);
-        const isApproverRole = isAdminOrOwner(state.user);
-
-        const canEmployeeSign = !isClosed && isTargetEmp && (!doc.signs || !doc.signs.target);
-        const canApproveOrReject = !isClosed && isApproverRole;
-
-        const badgeClass = statusKind === "APPROVED_FINAL"
-          ? "badge-ok"
-          : (statusKind === "REJECTED" ? "badge-err" : "badge-warn");
-
-        const extraDetails = [
-          doc.payload?.f_base_doc ? `مستند مرجعي (f_base_doc): ${doc.payload.f_base_doc}` : null,
-          doc.payload?.detail_metric ? `تفصيل: ${doc.payload.detail_metric}` : null,
-          doc.payload?.operational_ref ? `مرجع تشغيلي: ${doc.payload.operational_ref}` : null
-        ].filter(Boolean).join(" | ");
-
-        const signsText = [
-          doc.signs?.target ? `الموظف/الإفادة: ${doc.signs.target}` : null,
-          doc.signs?.witnesses ? `الشهود: ${doc.signs.witnesses}` : null,
-          doc.signs?.manager ? `المدير: ${doc.signs.manager}` : null,
-          doc.signs?.owner1 ? `المالك 1: ${doc.signs.owner1}` : null,
-          doc.signs?.owner2 ? `المالك 2: ${doc.signs.owner2}` : null
-        ].filter(Boolean).join("\n") || "لا توجد توقيعات مسجلة بعد.";
-
-        const noteInputId = `note-idx-${idx}`;
-        let controlsHtml = "";
-        if (canEmployeeSign || canApproveOrReject) {
-          controlsHtml = `
-            <div style="margin-top: 10px;">
-              <input type="text" id="${noteInputId}" placeholder="ملاحظات أو نص الإفادة (مطلوب في إفادة نموذج 1)..." style="margin-bottom: 8px;" />
-              <div class="actions-row" style="margin-top: 0;">
-                ${canEmployeeSign ? `<button type="button" class="btn-accent" data-doc-id="${escapeAttr(doc.docId)}" data-decision="employee_sign" data-note-id="${noteInputId}">توقيع / تقديم إفادة</button>` : ""}
-                ${canApproveOrReject ? `<button type="button" data-doc-id="${escapeAttr(doc.docId)}" data-decision="approve" data-note-id="${noteInputId}">اعتماد</button>` : ""}
-                ${canApproveOrReject ? `<button type="button" class="btn-danger" data-doc-id="${escapeAttr(doc.docId)}" data-decision="reject" data-note-id="${noteInputId}">رفض</button>` : ""}
-              </div>
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="doc-head">
-            <div>
-              <strong>${escapeHtml(doc.docId)}</strong> — <span>${escapeHtml(doc.docType)}</span>
-              <div class="muted">التصنيف: ${escapeHtml(doc.category)} | التاريخ: ${escapeHtml(doc.date)} | الوردية: ${escapeHtml(doc.shift)}</div>
-              <div class="muted">أنشئ بواسطة: ${escapeHtml(doc.createdBy)} | المستهدف: ${escapeHtml(doc.targetEmployee)} (${escapeHtml(doc.targetEmployeeId)}) | القيمة/النسبة: ${escapeHtml(String(doc.amountOrPercent))}</div>
-              ${extraDetails ? `<div class="muted">البيانات الإضافية: ${escapeHtml(extraDetails)}</div>` : ""}
-            </div>
-            <span class="badge ${badgeClass}">${escapeHtml(doc.status)}</span>
-          </div>
-          <div style="white-space: pre-line;">${escapeHtml(doc.summary)}</div>
-          <div class="signs-box">${escapeHtml(signsText)}</div>
-          ${controlsHtml}
-        `;
-
-        els.docsList.appendChild(card);
-      });
+      const res = await apiCall(payload);
+      msgEl.style.color = res.ok ? 'var(--ok)' : 'var(--danger)';
+      msgEl.textContent = res.ok ? `تم الإنشاء: ${res.documentNumber}` : res.error;
+      if (res.ok) {
+        document.getElementById('docTitleInput').value = '';
+        document.getElementById('docDescInput').value = '';
+        await refreshAll();
+      }
     }
 
-    els.docsList.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-doc-id][data-decision]");
-      if (!btn) return;
+    async function docAction(documentId, action) {
+      const res = await apiCall({ action, sessionToken, documentId });
+      if (!res.ok) alert(res.error);
+      await refreshAll();
+    }
 
-      hideAlert();
-      const docId = btn.getAttribute("data-doc-id");
-      const decision = btn.getAttribute("data-decision");
-      const noteInputId = btn.getAttribute("data-note-id");
-      const noteEl = noteInputId ? document.getElementById(noteInputId) : null;
-      const notes = noteEl ? noteEl.value.trim() : "";
+    async function docActionWithReason(documentId, action) {
+      const reason = prompt('السبب / التوضيح مطلوب:');
+      if (!reason || !reason.trim()) return;
+      const res = await apiCall({ action, sessionToken, documentId, reason: reason.trim() });
+      if (!res.ok) alert(res.error);
+      await refreshAll();
+    }
 
-      btn.disabled = true;
-      try {
-        const res = await callApi({
-          action: "sign_or_approve",
-          token: state.token,
-          docId,
-          decision,
-          notes
-        });
-        if (!res) return;
-
-        showAlert(res.message, "success");
-        await loadDocuments();
-      } catch (err) {
-        showAlert(err.message, "error");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    els.searchInput.addEventListener("input", renderDocuments);
-    els.filterDocType.addEventListener("change", renderDocuments);
-    els.filterStatus.addEventListener("change", renderDocuments);
-
-    els.resetFiltersBtn.addEventListener("click", () => {
-      els.searchInput.value = "";
-      els.filterDocType.value = "ALL";
-      els.filterStatus.value = "ALL";
-      renderDocuments();
-    });
-
-    els.logoutBtn.addEventListener("click", async () => {
-      hideAlert();
-      try {
-        if (state.token) {
-          await callApi({ action: "logout", token: state.token });
-        }
-      } catch (_) {
-      } finally {
-        resetToLogin("تم تسجيل الخروج.");
-      }
-    });
-
-    els.refreshBtn.addEventListener("click", async () => {
-      hideAlert();
-      await loadDocuments();
-      showAlert("تم تحديث سجل المستندات.", "info");
-    });
+    async function changeMyPin() {
+      const msgEl = document.getElementById('pinMsg');
+      const newPin = document.getElementById('newPinInput').value.trim();
+      const res = await apiCall({ action: 'setPin', sessionToken, newPin });
+      msgEl.style.color = res.ok ? 'var(--ok)' : 'var(--danger)';
+      msgEl.textContent = res.ok ? 'تم تحديث رمز PIN بنجاح' : res.error;
+      if (res.ok) document.getElementById('newPinInput').value = '';
+    }
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function escapeAttr(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
-
-    if (state.token) {
-      resetToLogin();
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
   </script>
 </body>
