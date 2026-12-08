@@ -7,7 +7,6 @@
 <meta name="robots" content="noindex">
 <title>Cairo Cafe Docs</title>
 <script src="config.js"></script>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#15262b;--mute:#5d6f73;--paper:#eef2f1;--card:#fff;--line:#d3dcda;--nile:#0d5c63;--nile2:#08434a;--tint:#e1efee;
@@ -124,6 +123,10 @@ body:has(.ov){overflow:hidden}
 #printArea th{width:32%;background:#eee}
 #printArea .sg{display:inline-block;width:30%;border:1px solid #888;padding:8px;margin:4px;vertical-align:top;min-height:90px;font-size:13px}
 #printArea .ptop{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:10px}
+.pinbox{font:700 34px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:14px;margin:8px 0;direction:ltr;text-align:center}
+.lcard label{display:block;text-align:start;margin:10px 0 4px}
+.lcard h3{margin:0 0 8px}
+.sfoot{display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -139,7 +142,7 @@ comment:'إضافة تعليق',commentPh:'التعليق (إلزامي عند �
 close:'إغلاق',items:'الأصناف',iName:'الصنف',iQty:'الكمية',iUnit:'الوحدة',iPrice:'السعر',iTotal:'الإجمالي',add:'إضافة صنف',total:'الإجمالي',
 by:'مقدّم الطلب',target:'الموظف',created:'تاريخ الإنشاء',progress:'مسار الموافقة',waitingFor:'بانتظار',signatures:'التوقيعات',
 Draft:'مسودة',Pending:'قيد الاعتماد',Approved:'معتمد',Rejected:'مرفوض',Returned:'معاد للتعديل',Cancelled:'ملغى',Lifted:'مرفوع',
-choose:'اختر…',saved:'تم الحفظ',done:'تم',unreadN:'إشعارات',addUser:'مستخدم جديد',email:'البريد (حساب Google)',name:'الاسم',roles:'الأدوار',dept:'القسم',active:'نشط',lang:'اللغة',tg:'معرّف Telegram (اختياري)',
+choose:'اختر…',saved:'تم الحفظ',done:'تم',unreadN:'إشعارات',addUser:'مستخدم جديد',email:'البريد الإلكتروني',name:'الاسم',roles:'الأدوار',dept:'القسم',active:'نشط',lang:'اللغة',tg:'معرّف Telegram (اختياري)',
 verify:'فحص سلامة السجل',verOk:'السجل سليم — عدد القيود:',verBad:'تلاعب مكتشف عند الصف',
 actPen:'جزاء ساري — الحوافز موقوفة حتى',unx90:'غيابات بدون عذر خلال 90 يوماً:',noPen:'لا جزاء ساري',
 sug_warning:'إنذار',sug_reprimand:'لفت نظر كتابي',sug_deduction:'خصم من الأجر',
@@ -147,7 +150,7 @@ r_OWNER:'المالك',r_MANAGER:'مدير المطعم',r_STOREKEEPER:'أمين
 COMPANY:'اسم المنشأة',CURRENCY:'العملة',OWNER_LIMIT:'حد اعتماد المالك للمشتريات والصرف (أعلى من)',OWNER_QUORUM:'عدد الملّاك المطلوب للموافقة',SLA_DAYS:'أيام السماح قبل التأخر',EXPL_HOURS:'مهلة الإفادة الكتابية (ساعات)',TERM_DAYS:'مهلة توقيع الجزاء من الاكتشاف (يوم)',TERM_MAX_DAYS:'أقصى مدة من الواقعة (يوم)',TERM_AUDIT_DAYS:'أقصى مدة عند الاكتشاف بجرد (يوم)',PEN_VALID_DAYS:'سريان الجزاء (يوم)',FINE_CAP:'سقف الغرامة %',FINE_CAP_GRAVE:'سقف غرامة المخالفة الجسيمة %',MONTH_CAP:'سقف الاستقطاع الشهري %',EMAIL_ON:'إرسال البريد (TRUE/FALSE)',TG_TOKEN:'رمز بوت Telegram',
 ABS_WARN:'غيابات → إنذار',ABS_PEN:'غيابات → لفت نظر',ABS_DED:'غيابات → خصم',EMAIL_ON:'إرسال البريد (TRUE/FALSE)',TG_TOKEN:'رمز بوت Telegram',
 setNote:'التغييرات تسري على المستندات الجديدة فقط؛ المستندات الجارية تحتفظ بمسارها.',
-menu:'القائمة',logout:'تسجيل الخروج',signin:'سجّل الدخول بحساب Google للمتابعة',switchAcc:'الدخول بحساب آخر',e_NETWORK:'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',e_NO_CONFIG:'الخادم غير مُهيّأ: أضف GOOGLE_CLIENT_ID في خصائص السكربت (راجع README).',e_BAD_TOKEN:'تعذّر التحقق من حساب Google. سجّل الدخول من جديد.',e_TOKEN_EXPIRED:'انتهت الجلسة. سجّل الدخول من جديد.',e_NO_TOKEN:'سجّل الدخول أولاً.',e_NO_EMAIL:'تعذّر التعرف على بريدك. سجّل الدخول من جديد.',
+menu:'القائمة',pin:'الرقم السري (PIN)',signinBtn:'دخول',changePin:'تغيير الرقم السري',oldPin:'الرقم الحالي',newPin:'الرقم الجديد',confirmPin:'تأكيد الرقم الجديد',pinRule:'من 6 إلى 8 أرقام فقط، بدون تكرار (111111) أو تسلسل (123456).',pinMismatch:'الرقمان غير متطابقين.',pinForced:'الرقم الحالي مؤقت. اختر رقماً سرياً خاصاً بك للمتابعة.',tempPin:'رقم PIN مؤقت',pinShownOnce:'سلّمه للمستخدم الآن؛ لن يظهر مرة أخرى. سيُطلب منه تغييره عند أول دخول.',copy:'نسخ',resetPin:'إعادة تعيين PIN',resetConfirm:'سيُنشأ رقم مؤقت جديد ويُسجَّل خروج هذا المستخدم. متابعة؟',pin_none:'بلا PIN',pin_temp:'PIN مؤقت',pin_set:'PIN مُعيَّن',SESSION_HOURS:'مدة الجلسة (ساعة)',e_BAD_LOGIN:'البريد أو الرقم السري غير صحيح، أو الحساب معطّل.',e_LOCKED:'أُوقف الدخول لهذا الحساب 15 دقيقة بعد محاولات خاطئة.',e_BAD_PIN:'الرقم الحالي غير صحيح.',e_PIN_FORMAT:'من 6 إلى 8 أرقام فقط.',e_PIN_WEAK:'رقم سهل التخمين: تجنّب التكرار والتسلسل.',e_PIN_SAME:'اختر رقماً مختلفاً عن الحالي.',e_MUST_CHANGE:'يجب تغيير الرقم المؤقت أولاً. سجّل الدخول من جديد.',logout:'تسجيل الخروج',signin:'سجّل الدخول بحساب Google للمتابعة',switchAcc:'الدخول بحساب آخر',e_NETWORK:'تعذّر الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.',e_NO_CONFIG:'الخادم غير مُهيّأ: شغّل setup() أو migrate() في Apps Script وتأكد من رابط API في config.js.',e_BAD_TOKEN:'الجلسة غير صالحة. سجّل الدخول من جديد.',e_TOKEN_EXPIRED:'انتهت الجلسة. سجّل الدخول من جديد.',e_NO_TOKEN:'سجّل الدخول أولاً.',e_NO_EMAIL:'تعذّر التعرف على بريدك. سجّل الدخول من جديد.',
 e_NOT_AUTHORIZED:'حسابك غير مسجّل أو معطّل. اطلب من المالك إضافة بريدك.',e_FORBIDDEN:'غير مسموح لك بهذا الإجراء.',e_NOT_FOUND:'غير موجود.',
 e_REQUIRED:'حقل مطلوب:',e_INVALID:'قيمة غير صحيحة:',e_FILE_TOO_BIG:'الملف أكبر من 4 ميجا.',e_BAD_FILE:'نوع الملف غير مسموح.',e_LAST_OWNER:'لا يمكن إزالة آخر مالك.',e_RUN_SETUP:'لم يتم تشغيل setup().',
 repeatN:'مرّة تكرار المخالفة',allowedSanc:'المقرر في اللائحة',capNote:'السقف',noWage:'لم يُسجَّل متوسط الأجر لهذا الموظف (مطلوب للغرامة).',until:'يسري حتى',sWarn:'إنذار كتابي',sFine:'غرامة',sTerm:'إنهاء العقد',sOrTerm:'أو إنهاء العقد',sDmg:'+ تعويض الضرر',stageData:'بيانات المراحل',links:'مستندات مرتبطة',variance:'الفرق عن طلب الشراء',stageForm:'بيانات هذه الخطوة',wage:'متوسط الأجر الشهري',e_TERM_EXPIRED:'انقضت المدة القانونية لتوقيع الجزاء:',e_NO_WAGE:'سجّل متوسط أجر الموظف أولاً (المالك ← المستخدمون).',e_CAP_EXCEEDED:'النسبة تتجاوز المقرر في اللائحة أو سقف القانون:',e_NOT_ALLOWED:'الجزاء المختار يتجاوز المقرر في اللائحة لهذه المرة:',e_NO_DAMAGE_RULE:'تعويض الضرر غير مقرر لهذه المخالفة:',e_MONTH_CAP:'إجمالي الاستقطاعات الشهرية يتجاوز السقف.',e_TOO_EARLY:'لم تنقضِ مهلة الإفادة بعد.',e_MISMATCH:'المصروف الفعلي + المتبقي لا يساوي المبلغ المصروف.',e_CHECK_FAILED:'لا يمكن القبول قبل التحقق من الشهادة.',e_ATTACH_REQUIRED:'أرفق المستند الرسمي أولاً.',e_ACTIVE_PENALTY:'لدى الموظف جزاء ساري؛ الحوافز موقوفة.',e_LOW_SCORE:'الدرجة أقل من 80: لا يستحق حافزاً.',e_BAD_REF:'مرجع غير صالح.',stepN:'الخطوة التالية'},
@@ -159,7 +162,7 @@ comment:'Add comment',commentPh:'Comment (required to reject, return or object)'
 close:'Close',items:'Items',iName:'Item',iQty:'Qty',iUnit:'Unit',iPrice:'Price',iTotal:'Total',add:'Add item',total:'Total',
 by:'Requested by',target:'Employee',created:'Created',progress:'Approval path',waitingFor:'Waiting for',signatures:'Signatures',
 Draft:'Draft',Pending:'Pending',Approved:'Approved',Rejected:'Rejected',Returned:'Returned',Cancelled:'Cancelled',Lifted:'Lifted',
-choose:'Choose…',saved:'Saved',done:'Done',unreadN:'Notifications',addUser:'New user',email:'Email (Google account)',name:'Name',roles:'Roles',dept:'Department',active:'Active',lang:'Language',tg:'Telegram chat ID (optional)',
+choose:'Choose…',saved:'Saved',done:'Done',unreadN:'Notifications',addUser:'New user',email:'Email',name:'Name',roles:'Roles',dept:'Department',active:'Active',lang:'Language',tg:'Telegram chat ID (optional)',
 verify:'Verify log integrity',verOk:'Log intact — entries:',verBad:'Tampering detected at row',
 actPen:'Penalty in force — incentives suspended until',unx90:'Unexcused absences in 90 days:',noPen:'No penalty in force',
 sug_warning:'Warning',sug_reprimand:'Written reprimand',sug_deduction:'Wage deduction',
@@ -167,12 +170,12 @@ r_OWNER:'Owner',r_MANAGER:'Manager',r_STOREKEEPER:'Storekeeper',r_CASHIER:'Cashi
 COMPANY:'Company name',CURRENCY:'Currency',OWNER_LIMIT:'Owner approval for purchases/payments above',OWNER_QUORUM:'Owners required to approve',SLA_DAYS:'Days before overdue',EXPL_HOURS:'Explanation deadline (hours)',TERM_DAYS:'Days to impose penalty after discovery',TERM_MAX_DAYS:'Max days after the incident',TERM_AUDIT_DAYS:'Max days when found by audit',PEN_VALID_DAYS:'Penalty validity (days)',FINE_CAP:'Fine cap %',FINE_CAP_GRAVE:'Gross-violation fine cap %',MONTH_CAP:'Monthly deduction cap %',EMAIL_ON:'Send e-mail (TRUE/FALSE)',TG_TOKEN:'Telegram bot token',
 ABS_WARN:'Absences → warning',ABS_PEN:'Absences → reprimand',ABS_DED:'Absences → deduction',EMAIL_ON:'Send e-mail (TRUE/FALSE)',TG_TOKEN:'Telegram bot token',
 setNote:'Changes apply to new documents only; running documents keep their original path.',
-menu:'Menu',logout:'Sign out',signin:'Sign in with Google to continue',switchAcc:'Use another account',e_NETWORK:'Could not reach the server. Check your connection and try again.',e_NO_CONFIG:'Server not configured: add GOOGLE_CLIENT_ID in Script properties (see README).',e_BAD_TOKEN:'Google account could not be verified. Sign in again.',e_TOKEN_EXPIRED:'Session expired. Sign in again.',e_NO_TOKEN:'Sign in first.',e_NO_EMAIL:'Your e-mail could not be detected. Sign in again.',
+menu:'Menu',pin:'PIN',signinBtn:'Sign in',changePin:'Change PIN',oldPin:'Current PIN',newPin:'New PIN',confirmPin:'Confirm new PIN',pinRule:'6–8 digits only; no repeated (111111) or sequential (123456) digits.',pinMismatch:'The two PINs do not match.',pinForced:'Your current PIN is temporary. Choose your own PIN to continue.',tempPin:'Temporary PIN',pinShownOnce:'Hand it over now; it will not be shown again. The user must change it at first sign-in.',copy:'Copy',resetPin:'Reset PIN',resetConfirm:'A new temporary PIN will be created and this user will be signed out. Continue?',pin_none:'No PIN',pin_temp:'Temporary PIN',pin_set:'PIN set',SESSION_HOURS:'Session length (hours)',e_BAD_LOGIN:'Wrong e-mail or PIN, or the account is disabled.',e_LOCKED:'Sign-in is paused for this account for 15 minutes after too many wrong attempts.',e_BAD_PIN:'Current PIN is wrong.',e_PIN_FORMAT:'6–8 digits only.',e_PIN_WEAK:'Too easy to guess: avoid repeats and sequences.',e_PIN_SAME:'Choose a PIN different from the current one.',e_MUST_CHANGE:'Change the temporary PIN first. Sign in again.',logout:'Sign out',signin:'Sign in with Google to continue',switchAcc:'Use another account',e_NETWORK:'Could not reach the server. Check your connection and try again.',e_NO_CONFIG:'Server not configured: run setup() or migrate() in Apps Script and check the API URL in config.js.',e_BAD_TOKEN:'Invalid session. Sign in again.',e_TOKEN_EXPIRED:'Session expired. Sign in again.',e_NO_TOKEN:'Sign in first.',e_NO_EMAIL:'Your e-mail could not be detected. Sign in again.',
 e_NOT_AUTHORIZED:'Your account is not registered or is disabled. Ask the owner to add your e-mail.',e_FORBIDDEN:'You are not allowed to do this.',e_NOT_FOUND:'Not found.',
 e_REQUIRED:'Required field:',e_INVALID:'Invalid value:',e_FILE_TOO_BIG:'File is larger than 4 MB.',e_BAD_FILE:'File type not allowed.',e_LAST_OWNER:'Cannot remove the last owner.',e_RUN_SETUP:'setup() has not been run.',
 repeatN:'Occurrence no.',allowedSanc:'Regulation allows',capNote:'Cap',noWage:'No average wage on file for this employee (needed for a fine).',until:'In force until',sWarn:'Written warning',sFine:'Fine',sTerm:'Termination',sOrTerm:'or termination',sDmg:'+ damages',stageData:'Stage data',links:'Linked documents',variance:'Variance vs purchase request',stageForm:'This step',wage:'Average monthly wage',e_TERM_EXPIRED:'The legal period to impose a penalty has passed:',e_NO_WAGE:'Record the employee average wage first (Owner → Users).',e_CAP_EXCEEDED:'Exceeds the regulation or legal cap:',e_NOT_ALLOWED:'Chosen penalty exceeds what the regulation allows for this occurrence:',e_NO_DAMAGE_RULE:'Damages are not provided for this violation:',e_MONTH_CAP:'Total monthly deductions exceed the cap.',e_TOO_EARLY:'The explanation deadline has not passed yet.',e_MISMATCH:'Actual spent + returned does not equal the amount issued.',e_CHECK_FAILED:'Cannot accept before the certificate is verified.',e_ATTACH_REQUIRED:'Attach the official document first.',e_ACTIVE_PENALTY:'The employee has a penalty in force; incentives are suspended.',e_LOW_SCORE:'Score below 80: no bonus.',e_BAD_REF:'Invalid reference.',stepN:'Next step'}};
 const ROLES=['OWNER','MANAGER','SUPERVISOR','STOREKEEPER','CASHIER','EMPLOYEE','AUDITOR'];
-const SKEYS=['COMPANY','CURRENCY','OWNER_LIMIT','OWNER_QUORUM','SLA_DAYS','EXPL_HOURS','TERM_DAYS','TERM_MAX_DAYS','TERM_AUDIT_DAYS','PEN_VALID_DAYS','FINE_CAP','FINE_CAP_GRAVE','MONTH_CAP','EMAIL_ON','TG_TOKEN'];
+const SKEYS=['COMPANY','CURRENCY','OWNER_LIMIT','OWNER_QUORUM','SLA_DAYS','EXPL_HOURS','TERM_DAYS','TERM_MAX_DAYS','TERM_AUDIT_DAYS','PEN_VALID_DAYS','FINE_CAP','FINE_CAP_GRAVE','MONTH_CAP','SESSION_HOURS','EMAIL_ON','TG_TOKEN'];
 let S={b:null,lang:'ar',view:'home',list:[],f:{scope:'mine',status:'',type:'',q:''},doc:null,busy:false};
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -185,42 +188,70 @@ const uname=e=>{const u=S.b.users.find(x=>x.email===e);return u?u.name:(e||'')};
 const typ=c=>S.b.types.find(x=>x.code===c)||{ar:c,en:c,fields:[],labels:{}};
 const has=r=>S.b.me.roles.includes(r);
 const CFG=window.APP_CONFIG||{};
-let TOKEN=null;try{TOKEN=sessionStorage.getItem('idt')}catch(e){}
-const tokExp=k=>{try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch(e){return 0}};
-const tokOk=()=>!!TOKEN&&tokExp(TOKEN)-Date.now()>60000;
-function gsi(){return new Promise((res,rej)=>{const t0=Date.now();(function w(){if(window.google&&google.accounts&&google.accounts.id)return res();if(Date.now()-t0>12000)return rej(new Error('NETWORK'));setTimeout(w,100)})()});}
-let loginP=null;
-function needLogin(){
- if(loginP)return loginP;
- loginP=gsi().then(()=>new Promise(res=>{
-  google.accounts.id.initialize({client_id:CFG.GOOGLE_CLIENT_ID,auto_select:true,cancel_on_tap_outside:false,
-   callback:r=>{TOKEN=r.credential;try{sessionStorage.setItem('idt',TOKEN)}catch(e){}const l=$('#login');if(l)l.remove();res(TOKEN);}});
-  let l=$('#login');if(!l){l=document.createElement('div');l.id='login';document.body.appendChild(l);}
-  l.innerHTML=`<div class="lcard"><h2>Cairo Cafe Docs</h2><p>${esc(L.ar.signin)}<br>${esc(L.en.signin)}</p><div id="gbtn"></div></div>`;
-  google.accounts.id.renderButton($('#gbtn'),{theme:'filled_blue',size:'large',shape:'pill',text:'signin_with',width:260,locale:S.lang});
-  google.accounts.id.prompt();
- })).finally(()=>{loginP=null});
- return loginP;
-}
-async function post(a,p){
- let r;try{r=await fetch(CFG.API_URL,{method:'POST',redirect:'follow',body:JSON.stringify({token:TOKEN,action:a,p:p||{}})});}catch(e){throw new Error('NETWORK');}
+let TOKEN=null;try{TOKEN=localStorage.getItem('cc_tok')}catch(e){}
+const saveTok=k=>{TOKEN=k;try{k?localStorage.setItem('cc_tok',k):localStorage.removeItem('cc_tok')}catch(e){}};
+const tokExp=k=>{try{return JSON.parse(atob(k.split('.')[0].replace(/-/g,'+').replace(/_/g,'/')))[1]*1000}catch(e){return 0}};
+const tokOk=()=>!!TOKEN&&tokExp(TOKEN)-Date.now()>30000;
+async function raw(a,p,tok){
+ let r;try{r=await fetch(CFG.API_URL,{method:'POST',redirect:'follow',body:JSON.stringify({token:tok||null,action:a,p:p||{}})});}catch(e){throw new Error('NETWORK');}
  if(!r.ok)throw new Error('NETWORK');
  try{return await r.json();}catch(e){throw new Error('NETWORK');}
 }
+const post=(a,p)=>raw(a,p,TOKEN);
+const pinOk=p=>{if(!/^\d{6,8}$/.test(p)||/^(\d)\1+$/.test(p))return false;let a=1,d=1;for(let i=1;i<p.length;i++){const x=p.charCodeAt(i)-p.charCodeAt(i-1);if(x!==1)a=0;if(x!==-1)d=0}return !(a||d);};
+function pinForm(o){return `<form id="pform"><h3>${t('changePin')}</h3>${o.forced?`<p>${esc(t('pinForced'))}</p>`:''}<div id="perr"></div>
+ <label>${t('oldPin')}</label><input id="p_old" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" maxlength="8" value="${esc(o.old||'')}" required>
+ <label>${t('newPin')}</label><input id="p_new" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="8" required>
+ <label>${t('confirmPin')}</label><input id="p_new2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" maxlength="8" required>
+ <p><small>${t('pinRule')}</small></p>
+ <div class="bar"><button class="btn pri" type="submit">${t('save').replace(/ كمسودة| draft/,'')}</button>${o.forced?'':`<button class="btn" type="button" data-close="1">${t('close')}</button>`}</div></form>`;}
+function bindPin(fn){$('#pform').onsubmit=async ev=>{ev.preventDefault();const o=$('#p_old').value,n=$('#p_new').value,n2=$('#p_new2').value,e=$('#perr');
+ if(n!==n2){e.innerHTML=`<div class="err">${esc(t('pinMismatch'))}</div>`;return;}
+ if(!pinOk(n)){e.innerHTML=`<div class="err">${esc(t('pinRule'))}</div>`;return;}
+ try{await fn(o,n);}catch(x){e.innerHTML=`<div class="err">${esc(errText(x.message))}</div>`;}};}
+function forcedChange(old){return new Promise(res=>{const l=$('#login');l.innerHTML=`<div class="lcard">${pinForm({forced:true,old})}</div>`;
+ bindPin(async(o,n)=>{const r=await raw('changePin',{oldPin:o,newPin:n},TOKEN);if(!r.ok)throw new Error(r.err);TOKEN=r.data.token;res();});});}
+let loginP=null;
+function needLogin(note){
+ if(loginP)return loginP;
+ loginP=new Promise(res=>{
+  let l=$('#login');if(!l){l=document.createElement('div');l.id='login';document.body.appendChild(l);}
+  let last='';try{last=localStorage.getItem('cc_email')||''}catch(e){}
+  l.innerHTML=`<form class="lcard" id="lform"><h2>Cairo Cafe Docs</h2><div id="lerr">${note?`<div class="err">${esc(note)}</div>`:''}</div>
+   <label>${t('email')}</label><input id="l_email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" value="${esc(last)}" required>
+   <label>${t('pin')}</label><input id="l_pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" maxlength="12" required>
+   <button class="btn pri" id="lgo" type="submit" style="width:100%;margin-top:14px">${t('signinBtn')}</button></form>`;
+  (last?$('#l_pin'):$('#l_email')).focus();
+  $('#lform').onsubmit=async ev=>{
+   ev.preventDefault();const b=$('#lgo'),em=$('#l_email').value.trim(),pin=$('#l_pin').value;b.disabled=true;
+   try{
+    const r=await raw('login',{email:em,pin});
+    if(!r.ok){$('#lerr').innerHTML=`<div class="err">${esc(errText(r.err))}</div>`;$('#l_pin').value='';b.disabled=false;return;}
+    try{localStorage.setItem('cc_email',em)}catch(e){}
+    TOKEN=r.data.token;
+    if(r.data.mustChange)await forcedChange(pin);
+    saveTok(TOKEN);l.remove();res(TOKEN);
+   }catch(e){$('#lerr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;b.disabled=false;}
+  };
+ }).finally(()=>{loginP=null});
+ return loginP;
+}
 async function call(a,p){
- if(!CFG.API_URL||/XXXX/.test(CFG.API_URL+CFG.GOOGLE_CLIENT_ID))throw new Error('NO_CONFIG');
+ if(!CFG.API_URL||/XXXX/.test(CFG.API_URL))throw new Error('NO_CONFIG');
  if(!tokOk())await needLogin();
  let r=await post(a,p);
- // the server checks the token before running any action, so a retry after re-login cannot double-execute
- if(!r.ok&&/^(TOKEN_EXPIRED|BAD_TOKEN|NO_TOKEN)/.test(String(r.err))){TOKEN=null;try{sessionStorage.removeItem('idt')}catch(e){}await needLogin();r=await post(a,p);}
+ // the server checks the session before running any action, so a retry after signing in again cannot double-execute
+ if(!r.ok&&/^(TOKEN_EXPIRED|BAD_TOKEN|NO_TOKEN|MUST_CHANGE)/.test(String(r.err))){const m=r.err;saveTok(null);await needLogin(t('e_'+(m==='MUST_CHANGE'?'MUST_CHANGE':'TOKEN_EXPIRED')));r=await post(a,p);}
  if(!r.ok)throw new Error(r.err||'EMPTY');
  return r.data;
 }
-function logout(){
- TOKEN=null;try{sessionStorage.removeItem('idt')}catch(e){}
- try{google.accounts.id.disableAutoSelect()}catch(e){}
- location.href=location.pathname;
-}
+function logout(){saveTok(null);location.href=location.pathname;}
+function openPin(){$('#modal').innerHTML=`<div class="ov"><div class="sheet" style="max-width:420px">${pinForm({})}</div></div>`;
+ bindPin(async(o,n)=>{const d=await call('changePin',{oldPin:o,newPin:n});saveTok(d.token);$('#modal').innerHTML='';toast(t('saved'));});}
+function showPin(name,email,pin){$('#modal').innerHTML=`<div class="ov"><div class="sheet" style="max-width:420px;text-align:center"><h3>${t('tempPin')}</h3><p><b>${esc(name)}</b><br><small>${esc(email)}</small></p>
+ <div class="pinbox">${esc(pin)}</div><p><small>${t('pinShownOnce')}</small></p><div class="bar"><button class="btn pri" data-copy="${esc(pin)}">${t('copy')}</button><button class="btn" data-close="1">${t('close')}</button></div></div></div>`;}
+async function resetPin(email){if(!confirm(t('resetConfirm')))return;
+ try{const r=await call('resetPin',{email});await refreshBoot();const u=(S.b.allUsers||[]).find(x=>x.email===email)||{name:email};paint();showPin(u.name,email,r.pin);}catch(e){toast(errText(e.message));}}
 function errText(m){m=String(m).replace(/^Error:\s*/,'');const [c,x]=m.split(':');
  let tail='';if(x){const f=Object.values(S.b?S.b.types:[]).flatMap(y=>y.fields).concat(S.doc&&S.doc.formDefs||[]).find(f=>f.k===x);tail=' '+(f?nm(f):x);}
  return (t('e_'+c)!=='e_'+c?t('e_'+c):m)+tail;}
@@ -251,7 +282,7 @@ function paint(){
   <aside id="side"><div class="brand">${esc(S.b.settings.COMPANY)}</div>
    <div class="who"><b>${esc(me.name)}</b>${me.roles.map(r=>esc(t('r_'+r))).join('، ')}</div>
    <nav>${nav}</nav>
-   <div class="sfoot"><button data-go="logout">${t('logout')}</button></div></aside>
+   <div class="sfoot"><button data-go="pin">${t('changePin')}</button><button data-go="logout">${t('logout')}</button></div></aside>
   <div class="scrim" data-go="menu"></div>
   <div class="content"><header class="top"><button class="ic" id="menuBtn" data-go="menu" aria-label="${t('menu')}">☰${d.inbox?`<span class="dot">${d.inbox}</span>`:''}</button>
    <h1>${t(S.view)}</h1>
@@ -435,21 +466,22 @@ function printDoc(){
 function vUsers(){
  const m=$('#main'),us=S.b.allUsers||[];
  m.innerHTML=`<h2>${t('users')}</h2><div class="bar"><button class="btn pri" data-user="">${t('addUser')}</button></div>
- ${us.map(u=>`<button class="row" data-user="${esc(u.email)}"><div><b>${esc(u.name)}</b><small><span>${esc(u.email)}</span></small></div><div class="r">${u.roles.split(',').map(r=>`<span class="chip">${t('r_'+r)}</span>`).join('')}${u.active?'':`<span class="chip Rejected">✕</span>`}</div></button>`).join('')}`;
+ ${us.map(u=>`<button class="row" data-user="${esc(u.email)}"><div><b>${esc(u.name)}</b><small><span>${esc(u.email)}</span></small></div><div class="r">${u.pin==='none'?`<span class="chip Rejected">${t('pin_none')}</span>`:u.pin==='temp'?`<span class="chip">${t('pin_temp')}</span>`:''}${u.roles.split(',').map(r=>`<span class="chip">${t('r_'+r)}</span>`).join('')}${u.active?'':`<span class="chip Rejected">✕</span>`}</div></button>`).join('')}`;
 }
 function openUser(email){
- const u=(S.b.allUsers||[]).find(x=>x.email===email)||{email:'',name:'',roles:'EMPLOYEE',dept:'',active:true,lang:'ar',tg:''},rs=u.roles.split(',');
+ const u=(S.b.allUsers||[]).find(x=>x.email===email)||{email:'',name:'',roles:'EMPLOYEE',dept:'',active:true,lang:'ar',tg:'',pin:'none'},rs=u.roles.split(',');
  $('#modal').innerHTML=`<div class="ov"><div class="sheet"><h3>${t('users')}</h3><div id="ferr"></div><div class="grid">
  <div><label>${t('email')}</label><input id="u_email" value="${esc(u.email)}" ${email?'readonly':''}></div><div><label>${t('name')}</label><input id="u_name" value="${esc(u.name)}"></div>
  <div class="full"><label>${t('roles')}</label>${ROLES.map(r=>`<label style="display:inline-block;margin-inline-end:14px"><input type="checkbox" class="u_r" value="${r}" ${rs.includes(r)?'checked':''} style="width:auto"> ${t('r_'+r)}</label>`).join('')}</div>
  <div><label>${t('dept')}</label><select id="u_dept"><option value="">—</option>${S.b.depts.map(d=>`<option value="${d.DeptID}" ${d.DeptID===u.dept?'selected':''}>${esc(nm({ar:d.NameAr,en:d.NameEn}))}</option>`).join('')}</select></div>
  <div><label>${t('lang')}</label><select id="u_lang"><option value="ar" ${u.lang==='ar'?'selected':''}>العربية</option><option value="en" ${u.lang==='en'?'selected':''}>English</option></select></div>
- <div><label>${t('tg')}</label><input id="u_tg" value="${esc(u.tg)}"></div><div><label>${t('wage')}</label><input id="u_wage" type="number" min="0" value="${esc(u.wage||'')}"></div><div><label><input type="checkbox" id="u_act" ${u.active?'checked':''} style="width:auto"> ${t('active')}</label></div></div>
+ <div><label>${t('tg')}</label><input id="u_tg" value="${esc(u.tg)}"></div><div><label>${t('wage')}</label><input id="u_wage" type="number" min="0" value="${esc(u.wage||'')}"></div><div><label><input type="checkbox" id="u_act" ${u.active?'checked':''} style="width:auto"> ${t('active')}</label></div>${email?`<div class="full"><label>${t('pin')}</label><span class="chip">${t('pin_'+u.pin)}</span> ${email!==S.b.me.email?`<button class="btn" type="button" data-rpin="${esc(email)}">${t('resetPin')}</button>`:''}</div>`:''}</div>
  <div class="bar" style="margin-top:14px"><button class="btn pri" data-usave="1">${t('save').replace(/ كمسودة| draft/,'')}</button><button class="btn" data-close="1">${t('close')}</button></div></div></div>`;
 }
 async function saveUser(){
- try{await call('saveUser',{email:$('#u_email').value,name:$('#u_name').value,roles:[...document.querySelectorAll('.u_r:checked')].map(x=>x.value).join(','),dept:$('#u_dept').value,lang:$('#u_lang').value,tg:$('#u_tg').value,wage:$('#u_wage').value,active:$('#u_act').checked});
-  $('#modal').innerHTML='';await refreshBoot();paint();toast(t('saved'));}catch(e){$('#ferr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}
+ const em=$('#u_email').value.trim().toLowerCase(),nmv=$('#u_name').value;
+ try{const r=await call('saveUser',{email:em,name:nmv,roles:[...document.querySelectorAll('.u_r:checked')].map(x=>x.value).join(','),dept:$('#u_dept').value,lang:$('#u_lang').value,tg:$('#u_tg').value,wage:$('#u_wage').value,active:$('#u_act').checked});
+  $('#modal').innerHTML='';await refreshBoot();paint();if(r&&r.pin)showPin(nmv||em,em,r.pin);else toast(t('saved'));}catch(e){$('#ferr').innerHTML=`<div class="err">${esc(errText(e.message))}</div>`;}
 }
 function vSettings(){
  $('#main').innerHTML=`<h2>${t('settings')}</h2><div class="card"><div id="serr"></div><div class="grid">${SKEYS.map(k=>`<div><label>${t(k)}</label><input id="s_${k}" value="${esc(S.b.settings[k])}"></div>`).join('')}</div>
@@ -473,10 +505,10 @@ async function bell(){
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
- const g=e.target.closest('[data-go],[data-new],[data-open],[data-do],[data-save],[data-close],[data-add],[data-del],[data-file],[data-print],[data-user],[data-usave],[data-ssave],[data-verify]');
+ const g=e.target.closest('[data-go],[data-new],[data-open],[data-do],[data-save],[data-close],[data-add],[data-del],[data-file],[data-print],[data-user],[data-usave],[data-ssave],[data-verify],[data-rpin],[data-copy]');
  if(!g)return;const D=g.dataset;if(g.tagName==='A')e.preventDefault();
  if(D.file){e.preventDefault();return openFile(D.file);}
- if('go' in D){if(D.go==='menu'){document.body.classList.toggle('nav-open');return;}if(D.go==='logout')return logout();if(D.go==='lang'){setLang(S.lang==='ar'?'en':'ar');return paint();}if(D.go==='bell')return bell();$('#modal').innerHTML='';return go(D.go);}
+ if('go' in D){if(D.go==='menu'){document.body.classList.toggle('nav-open');return;}if(D.go==='logout')return logout();if(D.go==='pin'){document.body.classList.remove('nav-open');return openPin();}if(D.go==='lang'){setLang(S.lang==='ar'?'en':'ar');return paint();}if(D.go==='bell')return bell();$('#modal').innerHTML='';return go(D.go);}
  if('new' in D)return openForm(D.new,null);
  if('open' in D){$('#modal').innerHTML='';return openDoc(D.open);}
  if('do' in D)return doAct(D.do);
@@ -487,6 +519,8 @@ document.addEventListener('click',async e=>{
  if('print' in D)return printDoc();
  if('user' in D)return openUser(D.user);
  if('usave' in D)return saveUser();
+ if('rpin' in D)return resetPin(D.rpin);
+ if('copy' in D){try{navigator.clipboard.writeText(D.copy).then(()=>toast(t('copy')+' ✓'))}catch(e){toast(D.copy)}return;}
  if('ssave' in D)return saveSettings();
  if('verify' in D){try{const r=await call('verifyAudit');$('#ver').textContent=r.ok?t('verOk')+' '+r.n:t('verBad')+' '+r.brokenAt;$('#ver').style.color=r.ok?'var(--green)':'var(--red)';}catch(x){toast(errText(x.message));}}
 });
